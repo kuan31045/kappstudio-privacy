@@ -14,6 +14,8 @@ Tickfinch keeps no practice history and does not send taps, settings, preset nam
 
 ## Background playback
 
+Starting with version 1.1.5, Tickfinch can play alongside music from other apps. The operating system mixes the audio. Tickfinch does not read the music or your listening history. On Android, when you start the beat and while it plays, Tickfinch checks the system audio mode to stop the beat if it detects ringing or a call. It does not request phone permissions, access phone numbers or call logs, or store or send the audio mode.
+
 When you start the metronome, the beat can continue while you use another app or lock the screen. Muting a beat silences that beat and its subdivisions while the metronome keeps time. Tap Stop or swipe Tickfinch away in the app switcher to end playback.
 
 While the metronome is stopped and Tickfinch is in the foreground, Android plays silent audio to reduce the delay before the first beat. This can use extra battery. iOS prepares the audio engine and click sounds. When the metronome is stopped, switching apps, locking the screen or dismissing Tickfinch ends this preparation. It resumes when you return to the app. This does not use the microphone or record audio.
