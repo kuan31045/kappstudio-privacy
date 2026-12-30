@@ -16,6 +16,8 @@ APPS = {
 }
 # 只列出已核對公開商店頁、開發者及套件名稱的下載連結。
 PLAY_URLS = {
+    'quickqr': 'https://play.google.com/store/apps/details?id=com.kappstudio.quickqr',
+    'tallylist': 'https://play.google.com/store/apps/details?id=com.kappstudio.tallylist',
     'pocketlevel': 'https://play.google.com/store/apps/details?id=com.kappstudio.pocketlevel',
 }
 FILES = {'zh-Hant': 'zh-Hant.html', 'en': 'index.html'}
