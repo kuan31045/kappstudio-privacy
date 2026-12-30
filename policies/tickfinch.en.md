@@ -16,7 +16,7 @@ Tickfinch keeps no practice history and does not send taps, settings, preset nam
 
 When you start the metronome, the beat can continue while you use another app or lock the screen. Muting a beat silences that beat and its subdivisions while the metronome keeps time. Tap Stop or swipe Tickfinch away in the app switcher to end playback.
 
-On Android, when Tickfinch is in the foreground with the screen unlocked and the metronome idle, it continuously plays silent audio to reduce the delay before the first beat. This warm-up stops when you switch apps, lock the screen or swipe Tickfinch away. It does not use the microphone or record audio.
+When you press Start, Tickfinch prepares the sound. The beat starts when you release the button. Android plays silent audio while you hold the button. iOS prepares the audio engine. Cancelling the press ends the warm-up. Tickfinch does not use the microphone or record audio.
 
 On Android, Tickfinch runs a media playback foreground service while the metronome is running. Android can show media controls in the notification area and on the lock screen. People nearby may see the playback information. You can use the notification to return to Tickfinch or stop playback. Stopping the metronome ends the service and removes its notification.
 
