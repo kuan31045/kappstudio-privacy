@@ -6,7 +6,14 @@ import re
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
 MAIL = 'kuanappstudio@gmail.com'
-DATE = '2026-12-30'
+POLICY_DATES = {
+    'quickqr': '2026-12-30',
+    'tempointerval': '2026-12-30',
+    'tallylist': '2026-12-30',
+    'pocketlevel': '2026-12-30',
+    'phototopdf': '2026-12-30',
+    'tickfinch': '2026-12-31',
+}
 APPS = {
     'quickqr': ('輸入內容與分享圖片', 'Text and shared QR images'),
     'tempointerval': ('計時設定與提示音', 'Timer presets and sound cues'),
@@ -147,7 +154,7 @@ def policy_page(slug, lang):
 <div class="heading">
 {icon(slug, '../')}
 <div><h1>{escape(name)}<span>{title}</span></h1>
-<p>{PLATFORMS[lang]} <span aria-hidden="true">·</span> {updated} <time datetime="{DATE}">{DATE}</time></p>{download}</div>
+<p>{PLATFORMS[lang]} <span aria-hidden="true">·</span> {updated} <time datetime="{POLICY_DATES[slug]}">{POLICY_DATES[slug]}</time></p>{download}</div>
 </div>
 <div class="layout">
 <nav class="contents" aria-label="{index}"><strong>{index}</strong><ol>{''.join(links)}</ol></nav>
