@@ -2,29 +2,35 @@
 
 Tempo Interval saves three timer presets and your last selection on your device. It does not keep a workout history.
 
-## Timing and sound cues
+## Timing, voice cues and beeps
 
-Tempo Interval uses your work duration, rest duration and round count to calculate the countdown and phase changes. The app tracks your current progress and sound setting in memory. When cues are on, it plays a built-in tone once per second for the last three seconds of each phase. Shorter phases have one cue for each second available. The app does not use the microphone or record audio.
+Tempo Interval uses your work duration, rest duration and round count to calculate the countdown and phase changes. The app tracks your current progress and sound setting in memory. With sound on, each work or rest interval starts with a voice cue if it lasts at least 6 seconds or a single beep if it lasts 1 to 5 seconds. A voice cue announces the end of the workout. If a voice cue for a longer interval fails, the app beeps with 3, 2 and 1 seconds left. If the completion announcement fails, it beeps once unless the final interval already had countdown beeps.
+
+The app selects an offline voice on your device based on the system language. Both Chinese language settings use Mandarin. Other supported voices are English, Japanese and Korean. All other languages use English. The app speaks only preset phrases for the start of a numbered round, rest and the end of the workout. It does not use the microphone or record audio.
 
 The app does not read heart rate, steps or other health records. It does not send settings or workout information to the developer, advertisers or other fitness services.
 
-## Android background timing and notifications
+## Android speech engine, background timing and notifications
 
-When you start or resume a workout, Tempo Interval starts a foreground service so the timer and optional sound cues can continue when you switch apps or lock the screen. While the timer is running with the screen off, the app temporarily keeps the processor awake. Pausing, stopping or finishing the workout ends the service and removes the timer notification.
+When you open Tempo Interval, it connects to your device’s default text-to-speech engine. For voice cues, it selects only voices the engine reports as installed and available offline. To play a cue, the app gives the engine the phrase, voice settings and a temporary identifier for that playback request. The app does not request voice downloads or save a copy of the synthesized speech. The engine manages its own data and cache.
+
+When you start or resume a workout, Tempo Interval starts a foreground service so the timer and optional sound cues can continue when you switch apps or lock the screen. While the timer is running with the screen off, the app temporarily keeps the processor awake. Pausing, stopping or finishing the workout removes the timer notification. The app may briefly keep the processor awake to play the completion cue, then releases these resources.
 
 On Android 13 or later, the app requests notification permission when you first start a workout if permission is still needed. If you allow notifications, the status bar icon can show the phase and seconds left. The notification drawer and lock screen can show the countdown, work or rest phase and round. Tap the notification to return to the app. If you decline, the timer and any enabled cues still work.
 
-## iOS local notifications and Live Activities
+## iOS voice files, local notifications and Live Activities
 
-When you use sound cues in a workout, the app requests permission for notifications and sounds. With cues on and both permissions enabled, the app schedules one local notification per phase for up to the next 64 work or rest phases each time it moves to the background. iOS handles the alert time, phase, round, countdown and sound file name on your device. If you decline notifications, the timer still works, but background alerts and their sounds are unavailable.
+The app uses Apple’s system voices to generate speech on your device. When you use sound cues in a workout, the app requests permission for notifications and sounds. If allowed, it temporarily saves voice files for that workout’s notifications in the app’s private Library/Sounds folder and marks them for exclusion from backups. The app removes these files when you pause, mute cues or stop, or when the workout ends in the foreground. If the workout ends in the background or iOS suspends or terminates the app, files may remain until you return to the app or launch it again.
+
+Each time the app moves to the background with cues on and notifications and sounds allowed, it schedules up to 64 local notifications in chronological order. The completion cue counts toward that limit. iOS handles the alert time, phase, round and sound file name on your device. If you decline notifications, the timer still works, but background alerts and their sounds are unavailable.
 
 On supported devices with Live Activities enabled, the app gives iOS the phase, round information and end times for the phase and workout. This lets iOS display progress on the Lock Screen and, on supported models, in the Dynamic Island. If iOS suspends the app and the next phase cannot update, the display switches to the total time left. On iOS 16.1 it shows the total countdown as soon as the app moves to the background. Updates happen on your device without remote push notifications.
 
-Returning to the foreground or muting cues cancels pending timer notifications and clears delivered ones. When you pause or stop, or the app detects the end of a workout, it clears these notifications and ends the Live Activity. If iOS suspends or terminates the app, scheduled notifications or a Live Activity may remain until the system removes them or the app runs again.
+Returning to the foreground or muting cues cancels pending timer notifications and clears delivered ones. When you pause, stop or finish a workout in the foreground, the app clears these notifications and ends the Live Activity. If the workout ends in the background or iOS suspends or terminates the app, notifications and Live Activities may remain until the system removes them or you return to the app.
 
 ## Display and sound choices
 
-Others may see workout information on your lock screen. You can manage notifications, lock screen previews and supported Live Activities in system settings. You can mute cues in the app. Your device, volume, Focus or Do Not Disturb mode and power settings may affect notifications and sounds.
+People nearby may see workout information on your lock screen or hear the current round and phase. You can manage notifications, lock screen previews and supported Live Activities in system settings. The speaker button in the app mutes both voice cues and beeps. Your device, volume, Focus or Do Not Disturb mode and power settings may affect notifications and sounds.
 
 ## Storage and backup
 
