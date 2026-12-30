@@ -4,7 +4,7 @@ Tempo Interval saves three timer presets and your last selection on your device.
 
 ## Timing, voice cues and beeps
 
-Tempo Interval uses your work and rest durations (10–999 seconds each) and round count (1–50 rounds) to calculate the countdown and phase changes. The app tracks your current progress and sound setting in memory. With sound on, the app announces the start of each work and rest interval and the end of the workout. If a voice cue can’t play, the app skips it. Whether or not the voice plays, you hear a high beep with 3, 2 and 1 seconds left in each work and rest interval.
+Tempo Interval uses your work and rest durations (10–999 seconds each) and round count (1–50 rounds) to calculate the countdown and phase changes. The app tracks your current progress and sound setting in memory. With sound on, the app announces the start of each work and rest interval and the end of the workout. If a voice cue can’t play, the app skips it. Whether or not the voice plays, the timer beeps with 3, 2 and 1 seconds left. The beeps are low during work and high during rest.
 
 The app selects an offline voice on your device based on the system language. Both Chinese language settings use Mandarin. Other supported voices are English, Japanese and Korean. All other languages use English. The app speaks only preset phrases for the start of a numbered round, rest and the end of the workout. It does not use the microphone or record audio.
 
