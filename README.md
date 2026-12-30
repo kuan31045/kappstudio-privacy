@@ -1,0 +1,43 @@
+# Kapp Studio 隱私權政策
+
+[繁體中文網站](https://kuan31045.github.io/kappstudio-privacy/zh-Hant.html) · [English website](https://kuan31045.github.io/kappstudio-privacy/)
+
+五款 App 各有一份 Android 與 iOS 共用的隱私權政策，提供繁體中文與英文。開發者為 Kapp Studio，聯絡信箱為 [kuanappstudio@gmail.com](mailto:kuanappstudio@gmail.com)。
+
+| App | 雙平台共用網址 | 繁體中文 |
+| --- | --- | --- |
+| 隨碼 | [https://kuan31045.github.io/kappstudio-privacy/quickqr/](https://kuan31045.github.io/kappstudio-privacy/quickqr/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/quickqr/zh-Hant.html) |
+| 節拍間歇 | [https://kuan31045.github.io/kappstudio-privacy/tempointerval/](https://kuan31045.github.io/kappstudio-privacy/tempointerval/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/tempointerval/zh-Hant.html) |
+| 點點計數 | [https://kuan31045.github.io/kappstudio-privacy/tallylist/](https://kuan31045.github.io/kappstudio-privacy/tallylist/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/tallylist/zh-Hant.html) |
+| 平準 | [https://kuan31045.github.io/kappstudio-privacy/pocketlevel/](https://kuan31045.github.io/kappstudio-privacy/pocketlevel/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/pocketlevel/zh-Hant.html) |
+| 圖片轉 PDF | [https://kuan31045.github.io/kappstudio-privacy/phototopdf/](https://kuan31045.github.io/kappstudio-privacy/phototopdf/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/phototopdf/zh-Hant.html) |
+
+## 維護和預覽
+
+每款的資料處理說明在 `policies/`。開發者、聯絡方式、共用資料保護文字與更新日期在 `build.py`。在本目錄用 Python 3.9 以上執行以下指令即可產生並核對靜態頁面，不需安裝其他套件。
+
+```sh
+python3 -B build.py
+python3 -B check.py
+```
+
+可直接開啟 HTML，或在本機啟動預覽。
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+網站只使用 `docs/` 內的 HTML、CSS 和圖檔。各 App 的子目錄預設開啟英文政策，繁中路徑為同目錄的 `zh-Hant.html`。兩個版本可直接切換。沒有第三方字型、追蹤碼或外部腳本。
+
+## 網站發佈
+
+GitHub Pages 會從 `main` 分支的 [docs/](docs/) 發佈靜態網站。修改 [政策原稿](policies/) 或 [建置程式](build.py) 後，請執行上方的建置與核對指令，將原稿與產生的網頁一併提交。
+
+部署完成後，執行 `python3 -B verify_live.py` 即可在未登入的情況下比對公開網站與本機成品。
+
+## 核對事項
+
+- 核實產品行為、SDK、開發者聯絡信箱和實際郵件處理方式。若發行版本或政策內容有變動，更新日期並重新產生網頁。
+- 部署時以 `docs/` 為網站根目錄。確認各款政策的 HTTPS 網址不需登入即可讀取，再分別用於該款 App、Play Console 與 App Store Connect。部署網站、修改 App 與上傳商店是獨立作業。
+- 參考 [Google Play 使用者資料政策](https://support.google.com/googleplay/android-developer/answer/10144311?hl=zh-Hant)、[Android 備份](https://developer.android.com/identity/data/autobackup)、[App 私人儲存與快取](https://developer.android.com/training/data-storage/app-specific)、[ML Kit 使用條款](https://developers.google.com/ml-kit/terms)及[診斷資料揭露](https://developers.google.com/ml-kit/android-data-disclosure)。
+- iOS 可參考 [Apple 審查指南 5.1.1](https://developer.apple.com/app-store/review/guidelines/#privacy)、[備份範圍](https://support.apple.com/en-us/108770)、[卸載與刪除的差異](https://support.apple.com/en-us/108429)及 [VisionKit](https://developer.apple.com/documentation/visionkit/vndocumentcameraviewcontroller)。網站訪客 IP 處理方式見 [GitHub Pages 說明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)。

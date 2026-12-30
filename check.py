@@ -1,0 +1,70 @@
+"""核對兩個語言版本、靜態資源、信箱與每一頁的連結。"""
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+from build import APPS, DOCS, FILES, HOST_POLICY, MAIL, PLATFORMS, home_page, load, policy_page
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.ids = set()
+        self.tags = []
+
+    def handle_starttag(self, tag, attrs):
+        props = dict(attrs)
+        self.tags.append(tag)
+        if 'id' in props:
+            assert props['id'] not in self.ids, props
+            self.ids.add(props['id'])
+        if tag in ('img', 'a', 'link'):
+            self.links.append(props['src' if tag == 'img' else 'href'])
+        if tag == 'img':
+            assert 'alt' in props
+
+
+def check(path, expected):
+    html = path.read_text(encoding='utf-8')
+    assert html == expected, f'{path} 需重新執行 build.py'
+    page = Page()
+    page.feed(html)
+    assert page.tags.count('h1') == 1
+    assert not {'script', 'form', 'iframe'}.intersection(page.tags)
+    assert 'play.google.com/console' not in html
+    assert 'Kapp Studio' in html
+    assert f'mailto:{MAIL}' in page.links
+    for item in page.links:
+        url = urlsplit(item)
+        if url.scheme == 'https':
+            assert item == HOST_POLICY or url.hostname in ('developers.google.com', 'policies.google.com')
+        elif url.scheme == 'mailto':
+            assert url.path == MAIL
+        elif url.fragment:
+            assert not url.path and url.fragment in page.ids
+        else:
+            target = (path.parent / url.path).resolve()
+            assert not url.scheme and target.is_relative_to(DOCS) and target.is_file(), (path, item)
+    return page
+
+
+if __name__ == '__main__':
+    assert set(FILES) == {'zh-Hant', 'en'}
+    for lang, name in FILES.items():
+        home = check(DOCS / name, home_page(lang))
+        assert PLATFORMS[lang] in (DOCS / name).read_text(encoding='utf-8')
+        for slug in APPS:
+            assert f'{slug}/{name}' in home.links
+            page = check(DOCS / slug / name, policy_page(slug, lang))
+            assert '#contact' in page.links and f'../{name}' in page.links
+            assert all(page.links.count(filename) >= (1 if filename == name else 2)
+                       for filename in FILES.values())
+            html = (DOCS / slug / name).read_text(encoding='utf-8')
+            assert 'com.kappstudio.' + slug in html and PLATFORMS[lang] in html
+            assert HOST_POLICY in page.links and f'lang="{lang}"' in html
+            # 逐款核對正文，不以頁首的共用平台名稱代替資料處理說明。
+            _, summary, sections = load(slug, lang)
+            content = ' '.join([summary, *(p for _, paras in sections[:-2] for p in paras)])
+            assert 'Android' in content and 'iOS' in content, (slug, lang)
+            if slug == 'phototopdf':
+                assert 'VisionKit' in content and 'ML Kit' in content
+        print(f'{lang} 首頁、{len(APPS)} 款政策、站內連結、語言互連及聯絡信箱核對通過')
