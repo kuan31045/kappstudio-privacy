@@ -29,6 +29,7 @@ PLAY_URLS = {
     'pocketlevel': 'https://play.google.com/store/apps/details?id=com.kappstudio.pocketlevel',
     'tempointerval': 'https://play.google.com/store/apps/details?id=com.kappstudio.tempointerval',
     'phototopdf': 'https://play.google.com/store/apps/details?id=com.kappstudio.phototopdf',
+    'tickfinch': 'https://play.google.com/store/apps/details?id=com.kappstudio.tickfinch',
 }
 FILES = {'zh-Hant': 'zh-Hant.html', 'en': 'index.html'}
 LANGS = {'zh-Hant': '繁體中文', 'en': 'English'}
