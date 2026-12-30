@@ -4,7 +4,7 @@ Tempo Interval saves three timer presets and your last selection on your device.
 
 ## Timing, voice cues and beeps
 
-Tempo Interval uses your work duration, rest duration and round count to calculate the countdown and phase changes. The app tracks your current progress and sound setting in memory. With sound on, work or rest intervals of 1 to 5 seconds start with a single beep. For intervals of 6 seconds or more, the app tries to play a voice cue at the start and beeps with 3, 2 and 1 seconds left whether or not the voice plays. The app announces the end of the workout even after countdown beeps. If the completion announcement fails, the app beeps once only if the final interval had no countdown beeps.
+Tempo Interval uses your work and rest durations (10–999 seconds each) and round count (1–50 rounds) to calculate the countdown and phase changes. The app tracks your current progress and sound setting in memory. With sound on, the app announces the start of each work and rest interval and the end of the workout. If a voice cue can’t play, the app skips it. Whether or not the voice plays, you hear a high beep with 3, 2 and 1 seconds left in each work and rest interval.
 
 The app selects an offline voice on your device based on the system language. Both Chinese language settings use Mandarin. Other supported voices are English, Japanese and Korean. All other languages use English. The app speaks only preset phrases for the start of a numbered round, rest and the end of the workout. It does not use the microphone or record audio.
 
@@ -22,7 +22,7 @@ On Android 13 or later, the app requests notification permission when you first 
 
 The app uses Apple’s system voices to generate speech on your device. When you use sound cues in a workout, the app requests permission for notifications and sounds. If allowed, it temporarily saves voice files for that workout’s notifications in the app’s private Library/Sounds folder and marks them for exclusion from backups. The app removes these files when you pause, mute cues or stop, or when the workout ends in the foreground. If the workout ends in the background or iOS suspends or terminates the app, files may remain until you return to the app or launch it again.
 
-Each time the app moves to the background with cues on and notifications and sounds allowed, it schedules up to 64 local notifications in chronological order. A spoken start uses one notification. The three countdown beeps play from a single sound file and use one more notification. A short interval’s start cue and the workout completion cue each count as one. iOS handles the alert time, phase, round and sound file name on your device. If you decline notifications, the timer still works, but background alerts and their sounds are unavailable.
+Each time the app moves to the background with cues on and notifications and sounds allowed, it schedules up to 64 local notifications in chronological order. Each spoken cue, including the completion announcement, uses one notification. The three countdown beeps play from one sound file and use a single notification. iOS handles the alert time, phase, round and sound file name on your device. If you decline notifications, the timer still works, but background alerts and their sounds are unavailable.
 
 On supported devices with Live Activities enabled, the app gives iOS the phase, round information and end times for the phase and workout. This lets iOS display progress on the Lock Screen and, on supported models, in the Dynamic Island. If iOS suspends the app and the next phase cannot update, the display switches to the total time left. On iOS 16.1 it shows the total countdown as soon as the app moves to the background. Updates happen on your device without remote push notifications.
 
@@ -33,6 +33,8 @@ Returning to the foreground or muting cues cancels pending timer notifications a
 People nearby may see workout information on your lock screen or hear the current round and phase. You can manage notifications, lock screen previews and supported Live Activities in system settings. The speaker button in the app mutes both voice cues and beeps. Your device, volume, Focus or Do Not Disturb mode and power settings may affect notifications and sounds.
 
 ## Storage and backup
+
+If a saved preset from an earlier version contains a work or rest duration of 1 to 9 seconds, the app updates just that duration to 10 seconds on your device. It keeps your other settings and last selection.
 
 When you edit a preset or switch to another one, Tempo Interval saves all three presets and your last selection in the app’s private storage for the next time you open it. On Android, the app also remembers whether it has requested notification permission to avoid asking repeatedly. Depending on your device and system settings, Android or iOS may back up, restore or transfer these preferences.
 
