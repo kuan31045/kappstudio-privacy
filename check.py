@@ -1,7 +1,7 @@
 """核對兩個語言版本、靜態資源、信箱與每一頁的連結。"""
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-from build import APPS, DOCS, FILES, HOST_POLICY, MAIL, PLATFORMS, home_page, load, policy_page
+from build import APPS, DOCS, FILES, HOST_POLICY, MAIL, PLATFORMS, PLAY_URLS, home_page, load, policy_page
 
 
 class Page(HTMLParser):
@@ -33,10 +33,13 @@ def check(path, expected):
     assert 'play.google.com/console' not in html
     assert 'Kapp Studio' in html
     assert f'mailto:{MAIL}' in page.links
+    play_url = PLAY_URLS.get(path.parent.name)
+    if play_url:
+        assert page.links.count(play_url) == 1, path
     for item in page.links:
         url = urlsplit(item)
         if url.scheme == 'https':
-            assert item == HOST_POLICY or url.hostname in ('developers.google.com', 'policies.google.com')
+            assert item in (HOST_POLICY, play_url) or url.hostname in ('developers.google.com', 'policies.google.com')
         elif url.scheme == 'mailto':
             assert url.path == MAIL
         elif url.fragment:
@@ -49,6 +52,8 @@ def check(path, expected):
 
 if __name__ == '__main__':
     assert set(FILES) == {'zh-Hant', 'en'}
+    for slug, link in PLAY_URLS.items():
+        assert slug in APPS and link == f'https://play.google.com/store/apps/details?id=com.kappstudio.{slug}', slug
     for lang, name in FILES.items():
         home = check(DOCS / name, home_page(lang))
         assert PLATFORMS[lang] in (DOCS / name).read_text(encoding='utf-8')

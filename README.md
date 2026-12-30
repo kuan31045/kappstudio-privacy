@@ -37,6 +37,7 @@ GitHub Pages 會從 `main` 分支的 [docs/](docs/) 發佈靜態網站。修改 
 
 ## 核對事項
 
+- 上架後先以未登入的瀏覽器確認 Google Play 商店頁能開啟，且名稱、開發者及套件名稱正確，再把正式下載網址加入 `build.py` 的 `PLAY_URLS`。建置後檢查繁中、英文頁面的連結。尚未上架的平台不放佔位連結。
 - 核實產品行為、SDK、開發者聯絡信箱和實際郵件處理方式。若發行版本或政策內容有變動，更新日期並重新產生網頁。
 - 部署時以 `docs/` 為網站根目錄。確認各款政策的 HTTPS 網址不需登入即可讀取，再分別用於該款 App、Play Console 與 App Store Connect。部署網站、修改 App 與上傳商店是獨立作業。
 - 參考 [Google Play 使用者資料政策](https://support.google.com/googleplay/android-developer/answer/10144311?hl=zh-Hant)、[Android 備份](https://developer.android.com/identity/data/autobackup)、[App 私人儲存與快取](https://developer.android.com/training/data-storage/app-specific)、[ML Kit 使用條款](https://developers.google.com/ml-kit/terms)及[診斷資料揭露](https://developers.google.com/ml-kit/android-data-disclosure)。

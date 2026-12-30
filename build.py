@@ -14,6 +14,10 @@ APPS = {
     'pocketlevel': ('感測器、快速設定與控制中心', 'Sensors, Quick Settings and Control Center'),
     'phototopdf': ('相簿、文件掃描與檔案分享', 'Images, document scans and file sharing'),
 }
+# 只列出已核對公開商店頁、開發者及套件名稱的下載連結。
+PLAY_URLS = {
+    'pocketlevel': 'https://play.google.com/store/apps/details?id=com.kappstudio.pocketlevel',
+}
 FILES = {'zh-Hant': 'zh-Hant.html', 'en': 'index.html'}
 LANGS = {'zh-Hant': '繁體中文', 'en': 'English'}
 PLATFORMS = {'zh-Hant': 'Android 與 iOS', 'en': 'Android and iOS'}
@@ -121,6 +125,10 @@ def policy_page(slug, lang):
     back = '所有應用程式' if zh else 'All apps'
     index = '本頁內容' if zh else 'On this page'
     updated = '最後更新' if zh else 'Last updated'
+    download = ''
+    if slug in PLAY_URLS:
+        label = f'在 Google Play 下載「{name}」' if zh else f'Get {name} on Google Play'
+        download = f'<p><a href="{escape(PLAY_URLS[slug])}">{escape(label)}</a></p>'
     parts, links = [], []
     for n, (caption, paragraphs) in enumerate(sections, 1):
         anchor = 'contact' if n == len(sections) else f'section-{n}'
@@ -134,7 +142,7 @@ def policy_page(slug, lang):
 <div class="heading">
 {icon(slug, '../')}
 <div><h1>{escape(name)}<span>{title}</span></h1>
-<p>{PLATFORMS[lang]} <span aria-hidden="true">·</span> {updated} <time datetime="{DATE}">{DATE}</time></p></div>
+<p>{PLATFORMS[lang]} <span aria-hidden="true">·</span> {updated} <time datetime="{DATE}">{DATE}</time></p>{download}</div>
 </div>
 <div class="layout">
 <nav class="contents" aria-label="{index}"><strong>{index}</strong><ol>{''.join(links)}</ol></nav>
