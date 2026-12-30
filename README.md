@@ -2,7 +2,7 @@
 
 [繁體中文網站](https://kuan31045.github.io/kappstudio-privacy/zh-Hant.html) · [English website](https://kuan31045.github.io/kappstudio-privacy/)
 
-五款 App 各有一份 Android 與 iOS 共用的隱私權政策，提供繁體中文與英文。開發者為 Kapp Studio，聯絡信箱為 [kuanappstudio@gmail.com](mailto:kuanappstudio@gmail.com)。
+每款 App 各有一份 Android 與 iOS 共用的隱私權政策，提供繁體中文與英文。開發者為 Kapp Studio，聯絡信箱為 [kuanappstudio@gmail.com](mailto:kuanappstudio@gmail.com)。
 
 | App | 雙平台共用網址 | 繁體中文 |
 | --- | --- | --- |
@@ -11,6 +11,7 @@
 | 點點計數 | [https://kuan31045.github.io/kappstudio-privacy/tallylist/](https://kuan31045.github.io/kappstudio-privacy/tallylist/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/tallylist/zh-Hant.html) |
 | 平準 | [https://kuan31045.github.io/kappstudio-privacy/pocketlevel/](https://kuan31045.github.io/kappstudio-privacy/pocketlevel/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/pocketlevel/zh-Hant.html) |
 | 圖片轉 PDF | [https://kuan31045.github.io/kappstudio-privacy/phototopdf/](https://kuan31045.github.io/kappstudio-privacy/phototopdf/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/phototopdf/zh-Hant.html) |
+| Tickfinch | [https://kuan31045.github.io/kappstudio-privacy/tickfinch/](https://kuan31045.github.io/kappstudio-privacy/tickfinch/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/tickfinch/zh-Hant.html) |
 
 ## 維護和預覽
 

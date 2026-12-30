@@ -13,6 +13,7 @@ APPS = {
     'tallylist': ('計數清單與系統備份', 'Counters and system backups'),
     'pocketlevel': ('感測器、快速設定與控制中心', 'Sensors, Quick Settings and Control Center'),
     'phototopdf': ('相簿、文件掃描與檔案分享', 'Images, document scans and file sharing'),
+    'tickfinch': ('點拍測速、節拍設定與背景播放', 'Tap tempo, metronome settings and background playback'),
 }
 # 只列出已核對公開商店頁、開發者及套件名稱的下載連結。
 PLAY_URLS = {
