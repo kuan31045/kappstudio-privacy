@@ -32,6 +32,7 @@ PLAY_URLS = {
     'tempointerval': 'https://play.google.com/store/apps/details?id=com.kappstudio.tempointerval',
     'phototopdf': 'https://play.google.com/store/apps/details?id=com.kappstudio.phototopdf',
     'tickfinch': 'https://play.google.com/store/apps/details?id=com.kappstudio.tickfinch',
+    'imagecompressor': 'https://play.google.com/store/apps/details?id=com.kappstudio.imagecompressor',
 }
 FILES = {'zh-Hant': 'zh-Hant.html', 'en': 'index.html'}
 LANGS = {'zh-Hant': '繁體中文', 'en': 'English'}
