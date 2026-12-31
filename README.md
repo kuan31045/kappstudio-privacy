@@ -12,6 +12,7 @@
 | 平準 | [https://kuan31045.github.io/kappstudio-privacy/pocketlevel/](https://kuan31045.github.io/kappstudio-privacy/pocketlevel/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/pocketlevel/zh-Hant.html) |
 | 圖片轉 PDF | [https://kuan31045.github.io/kappstudio-privacy/phototopdf/](https://kuan31045.github.io/kappstudio-privacy/phototopdf/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/phototopdf/zh-Hant.html) |
 | Tickfinch | [https://kuan31045.github.io/kappstudio-privacy/tickfinch/](https://kuan31045.github.io/kappstudio-privacy/tickfinch/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/tickfinch/zh-Hant.html) |
+| 圖片壓縮 | [https://kuan31045.github.io/kappstudio-privacy/imagecompressor/](https://kuan31045.github.io/kappstudio-privacy/imagecompressor/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/imagecompressor/zh-Hant.html) |
 
 ## 維護和預覽
 
