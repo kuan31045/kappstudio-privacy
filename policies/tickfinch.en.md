@@ -4,7 +4,7 @@ Tickfinch works offline. It calculates your tempo from taps on the screen and ge
 
 ## Tap tempo and settings
 
-Tap tempo uses the time between taps to calculate beats per minute (BPM). Tickfinch keeps recent tap times in memory only. It saves your tempo, time signature, subdivisions, sound and which beats you accent or mute.
+Tap tempo uses the time between taps to calculate beats per minute (BPM). Tickfinch keeps recent tap times in memory only. It saves your tempo, time signature, subdivisions, sound and which beats you accent or mute. In versions with a speaker control, Tickfinch saves the metronome volume on this device. All presets share this setting. It does not change your device volume or the volume of other apps.
 
 You can save your current metronome settings as a named preset. Tickfinch stores up to 50 presets. Adjusting the metronome only changes a saved preset if you choose Update. You can also rename or delete individual presets.
 
