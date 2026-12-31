@@ -4,7 +4,7 @@ Image Compressor processes images on your Android or iOS device. The app does no
 
 ## Selecting and compressing images
 
-Choose one or more images with the system picker, or cancel. You can add up to 10 images to the list. The app does not ask for access to your entire photo library. If the image is only available in the cloud, your device or photo service may need to download it first.
+Choose one or more images with the system picker, or cancel. Version 1.1.0 and later allow up to 20 images per batch. Version 1.0.x allows up to 10. The app does not ask for access to your entire photo library. If the image is only available in the cloud, your device or photo service may need to download it first.
 
 The app makes a temporary copy of each selected image on your device. It uses the copy to show a preview, read the file size and dimensions, and compress the image to your chosen size or percentage reduction. This copy may include metadata such as the time and location where the photo was taken. Removing an image from the list leaves your original intact and may leave the temporary copy in place.
 
