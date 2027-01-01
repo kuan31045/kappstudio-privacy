@@ -13,6 +13,9 @@
 | 圖片轉 PDF | [https://kuan31045.github.io/kappstudio-privacy/phototopdf/](https://kuan31045.github.io/kappstudio-privacy/phototopdf/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/phototopdf/zh-Hant.html) |
 | Tickfinch | [https://kuan31045.github.io/kappstudio-privacy/tickfinch/](https://kuan31045.github.io/kappstudio-privacy/tickfinch/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/tickfinch/zh-Hant.html) |
 | 圖片壓縮 | [https://kuan31045.github.io/kappstudio-privacy/imagecompressor/](https://kuan31045.github.io/kappstudio-privacy/imagecompressor/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/imagecompressor/zh-Hant.html) |
+| PDF 壓縮 | [https://kuan31045.github.io/kappstudio-privacy/pdfcompressor/](https://kuan31045.github.io/kappstudio-privacy/pdfcompressor/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/pdfcompressor/zh-Hant.html) |
+| 圖片改尺寸 | [https://kuan31045.github.io/kappstudio-privacy/imageresizer/](https://kuan31045.github.io/kappstudio-privacy/imageresizer/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/imageresizer/zh-Hant.html) |
+| 單位換算器 | [https://kuan31045.github.io/kappstudio-privacy/unitconverter/](https://kuan31045.github.io/kappstudio-privacy/unitconverter/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/unitconverter/zh-Hant.html) |
 
 ## 維護和預覽
 

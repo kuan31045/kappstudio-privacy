@@ -14,6 +14,9 @@ POLICY_DATES = {
     'phototopdf': '2026-12-30',
     'tickfinch': '2026-12-31',
     'imagecompressor': '2026-12-31',
+    'pdfcompressor': '2027-01-01',
+    'imageresizer': '2027-01-01',
+    'unitconverter': '2027-01-01',
 }
 APPS = {
     'quickqr': ('輸入內容與分享圖片', 'Text and shared QR images'),
@@ -23,6 +26,9 @@ APPS = {
     'phototopdf': ('相簿、文件掃描與檔案分享', 'Images, document scans and file sharing'),
     'tickfinch': ('點拍測速、節拍設定與背景播放', 'Tap tempo, metronome settings and background playback'),
     'imagecompressor': ('選取圖片與本機壓縮', 'Image selection and on-device compression'),
+    'pdfcompressor': ('文件選取、影像化與匯出', 'PDF selection, page rendering and export'),
+    'imageresizer': ('選取圖片與調整尺寸', 'Image selection and resizing'),
+    'unitconverter': ('離線計算與數字輸入', 'Offline calculations and number entry'),
 }
 # 只列出已核對公開商店頁、開發者及套件名稱的下載連結。
 PLAY_URLS = {
