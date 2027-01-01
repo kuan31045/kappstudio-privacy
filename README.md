@@ -18,6 +18,7 @@
 | 單位換算器 | [https://kuan31045.github.io/kappstudio-privacy/unitconverter/](https://kuan31045.github.io/kappstudio-privacy/unitconverter/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/unitconverter/zh-Hant.html) |
 | 圖片去除定位 | [https://kuan31045.github.io/kappstudio-privacy/photoprivacy/](https://kuan31045.github.io/kappstudio-privacy/photoprivacy/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/photoprivacy/zh-Hant.html) |
 | 圖片格式轉換 | [https://kuan31045.github.io/kappstudio-privacy/imageconverter/](https://kuan31045.github.io/kappstudio-privacy/imageconverter/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/imageconverter/zh-Hant.html) |
+| 台鐵時刻表 | [https://kuan31045.github.io/kappstudio-privacy/trainschedule/](https://kuan31045.github.io/kappstudio-privacy/trainschedule/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/trainschedule/zh-Hant.html) |
 
 ## 維護和預覽
 

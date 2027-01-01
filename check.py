@@ -70,6 +70,8 @@ if __name__ == '__main__':
             _, summary, sections = load(slug, lang)
             content = ' '.join([summary, *(p for _, paras in sections[:-2] for p in paras)])
             assert 'Android' in content and 'iOS' in content, (slug, lang)
+            if slug == 'trainschedule':
+                assert 'TDX' in content and '1.0.9' in content and slug in PLAY_URLS
             if slug == 'phototopdf':
                 assert 'VisionKit' in content and 'ML Kit' in content
         print(f'{lang} 首頁、{len(APPS)} 款政策、站內連結、語言互連及聯絡信箱核對通過')

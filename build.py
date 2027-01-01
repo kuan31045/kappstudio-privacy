@@ -19,6 +19,7 @@ POLICY_DATES = {
     'unitconverter': '2027-01-01',
     'imageconverter': '2027-01-01',
     'photoprivacy': '2027-01-01',
+    'trainschedule': '2027-01-01',
 }
 APPS = {
     'quickqr': ('輸入內容與分享圖片', 'Text and shared QR images'),
@@ -33,6 +34,7 @@ APPS = {
     'unitconverter': ('離線計算與數字輸入', 'Offline calculations and number entry'),
     'imageconverter': ('選取圖片與格式轉換', 'Image selection and conversion'),
     'photoprivacy': ('位置資訊與圖片中繼資料', 'Location and image metadata'),
+    'trainschedule': ('班次查詢、營運公告與最愛路線', 'Timetables, service alerts and favorite routes'),
 }
 # 只列出已核對公開商店頁、開發者及套件名稱的下載連結。
 PLAY_URLS = {
@@ -46,6 +48,7 @@ PLAY_URLS = {
     'pdfcompressor': 'https://play.google.com/store/apps/details?id=com.kappstudio.pdfcompressor',
     'imageresizer': 'https://play.google.com/store/apps/details?id=com.kappstudio.imageresizer',
     'unitconverter': 'https://play.google.com/store/apps/details?id=com.kappstudio.unitconverter',
+    'trainschedule': 'https://play.google.com/store/apps/details?id=com.kappstudio.trainschedule',
 }
 FILES = {'zh-Hant': 'zh-Hant.html', 'en': 'index.html'}
 LANGS = {'zh-Hant': '繁體中文', 'en': 'English'}
@@ -64,6 +67,7 @@ def load(slug, lang):
     parts = (ROOT / 'policies' / f'{slug}.{lang}.md').read_text(encoding='utf-8').strip().split('\n\n')
     assert parts[0].startswith('# ') and parts[2].startswith('## ')
     name, summary = parts[0][2:], parts[1]
+    policy_name = f'{name} 1.0.9' if slug == 'trainschedule' else name
     sections = []
     for item in parts[2:]:
         if item.startswith('## '):
@@ -73,7 +77,7 @@ def load(slug, lang):
     if lang == 'zh-Hant':
         sections += [
             ('資料保護', [
-                f'本政策適用於 Kapp Studio 的「{name}」Android 與 iOS 版本。你不需要註冊帳戶，App 也不顯示廣告。Kapp Studio 不會販售你的資料。兩個平台都透過系統的應用程式隔離機制，限制其他 App 直接存取本 App 的私人資料。',
+                f'本政策適用於 Kapp Studio 的「{policy_name}」Android 與 iOS 版本。你不需要註冊帳戶，App 也不顯示廣告。Kapp Studio 不會販售你的資料。兩個平台都透過系統的應用程式隔離機制，限制其他 App 直接存取本 App 的私人資料。',
                 f'當你瀏覽這份政策時，網站代管服務 GitHub Pages 會基於安全目的記錄訪客的 IP 位址。詳情請見 [GitHub 隱私權聲明]({HOST_POLICY})。']),
             ('聯絡開發者', [
                 '如有隱私權問題，或希望查詢、更正或刪除資料，請來信 Kapp Studio 並註明 App 名稱。無須附上私人檔案或敏感內容。',
@@ -82,7 +86,7 @@ def load(slug, lang):
     else:
         sections += [
             ('Data protection', [
-                f'This policy covers {name} by Kapp Studio on Android and iOS. The app requires no account and shows no ads. Kapp Studio does not sell your data. Both operating systems use app sandboxing to restrict other apps’ direct access to this app’s private data.',
+                f'This policy covers {policy_name} by Kapp Studio on Android and iOS. The app requires no account and shows no ads. Kapp Studio does not sell your data. Both operating systems use app sandboxing to restrict other apps’ direct access to this app’s private data.',
                 f'When you visit this policy page, our hosting provider, GitHub Pages, logs your IP address for security purposes. See the [GitHub Privacy Statement]({HOST_POLICY}) for details.']),
             ('Contact the developer', [
                 'For privacy questions or requests to access, correct or delete data, email Kapp Studio and include the app name. You do not need to attach private files or sensitive content.',
