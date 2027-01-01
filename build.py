@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
 MAIL = 'kuanappstudio@gmail.com'
 REBUILT_VERSIONS = {
-    'rgbtool': '2.0.2',
+    'rgbtool': '2.0.3',
     'weightedaveragegrades': '3.0.1',
     'permutationcombination': '4.1.0',
     'wordcount': '2.0.4',
