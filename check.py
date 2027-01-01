@@ -82,7 +82,15 @@ if __name__ == '__main__':
             assert 'Android' in content and 'iOS' in content, (slug, lang)
             if slug in REBUILT_IDS:
                 assert REBUILT_VERSIONS[slug] in summary and 'Flutter' in html, (slug, lang)
-                assert sections[-3][0] in ('顯示偏好與系統備份', 'Appearance and system backups')
+                caption, paragraphs = sections[-3]
+                if slug == 'dice':
+                    assert caption == ('系統備份' if lang == 'zh-Hant' else 'System backups')
+                    assert len(paragraphs) == 2 and 'Android' in paragraphs[0] and 'iOS' in paragraphs[1]
+                    assert 'Lottie' in content and 'audioplayers' in content
+                    assert ('固定使用淺色' if lang == 'zh-Hant' else 'fixed light appearance') in content
+                    assert '手動切換後' not in html and 'it stores your preference' not in html
+                else:
+                    assert caption in ('顯示偏好與系統備份', 'Appearance and system backups')
             if slug == 'trainschedule':
                 assert 'TDX' in content and '1.0.9' in content and slug in PLAY_URLS
                 assert 'Cloudflare Workers' in content and 'https://www.cloudflare.com/privacypolicy/' in page.links

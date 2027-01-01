@@ -11,7 +11,7 @@ REBUILT_VERSIONS = {
     'weightedaveragegrades': '3.0.0',
     'permutationcombination': '4.0.0',
     'wordcount': '2.0.3',
-    'dice': '2.0.0',
+    'dice': '2.0.1',
 }
 # 依序為 Android 套件名稱及 iOS 識別碼，保留既有 Google Play 套件名稱。
 REBUILT_IDS = {
@@ -39,7 +39,7 @@ POLICY_DATES = {
     'weightedaveragegrades': '2027-01-01',
     'permutationcombination': '2027-01-01',
     'wordcount': '2027-01-02',
-    'dice': '2027-01-01',
+    'dice': '2027-01-02',
 }
 APPS = {
     'quickqr': ('輸入內容與分享圖片', 'Text and shared QR images'),
@@ -107,15 +107,18 @@ def load(slug, lang):
     if slug in REBUILT_IDS:
         policy_name = f'{name} {REBUILT_VERSIONS[slug]}'
         if lang == 'zh-Hant':
-            sections.append(('顯示偏好與系統備份', [
-                '首次使用時，畫面跟隨系統的深淺色設定。手動切換後，App 會在裝置上記住你的選擇，直到你再次變更或移除本機資料。',
+            caption = '系統備份' if slug == 'dice' else '顯示偏好與系統備份'
+            preference = '首次使用時，畫面跟隨系統的深淺色設定。手動切換後，App 會在裝置上記住你的選擇，直到你再次變更或移除本機資料。'
+            backups = [
                 'Android 版已停用系統自動雲端備份，部分裝置仍可能在換機時直接移轉 App 資料。若要移除全部本機資料，可在系統設定中清除這款 App 的儲存空間或解除安裝。',
-                'iOS 可能依你的設定備份和還原 App 資料。「刪除 App」會移除本機資料，「卸載 App」會保留資料。既有系統備份需另行管理。']))
+                'iOS 可能依你的設定備份和還原 App 資料。「刪除 App」會移除本機資料，「卸載 App」會保留資料。既有系統備份需另行管理。']
         else:
-            sections.append(('Appearance and system backups', [
-                'The app initially follows your device’s light or dark appearance. If you switch modes in the app, it stores your preference on the device until you change it again or remove the local data.',
+            caption = 'System backups' if slug == 'dice' else 'Appearance and system backups'
+            preference = 'The app initially follows your device’s light or dark appearance. If you switch modes in the app, it stores your preference on the device until you change it again or remove the local data.'
+            backups = [
                 'On Android, the app disables automatic cloud backup. Some devices may still transfer app data directly to another device. To remove all local data, clear the app’s storage in system settings or uninstall it.',
-                'On iOS, system backups may include and restore app data depending on your settings. Delete App removes local data. Offload App keeps it. Manage existing backups separately.']))
+                'On iOS, system backups may include and restore app data depending on your settings. Delete App removes local data. Offload App keeps it. Manage existing backups separately.']
+        sections.append((caption, backups if slug == 'dice' else [preference, *backups]))
     if lang == 'zh-Hant':
         sections += [
             ('資料保護', [
