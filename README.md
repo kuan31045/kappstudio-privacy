@@ -16,6 +16,9 @@
 | PDF 壓縮 | [https://kuan31045.github.io/kappstudio-privacy/pdfcompressor/](https://kuan31045.github.io/kappstudio-privacy/pdfcompressor/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/pdfcompressor/zh-Hant.html) |
 | 圖片改尺寸 | [https://kuan31045.github.io/kappstudio-privacy/imageresizer/](https://kuan31045.github.io/kappstudio-privacy/imageresizer/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/imageresizer/zh-Hant.html) |
 | 單位換算器 | [https://kuan31045.github.io/kappstudio-privacy/unitconverter/](https://kuan31045.github.io/kappstudio-privacy/unitconverter/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/unitconverter/zh-Hant.html) |
+| 圖片去除定位 | [https://kuan31045.github.io/kappstudio-privacy/photoprivacy/](https://kuan31045.github.io/kappstudio-privacy/photoprivacy/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/photoprivacy/zh-Hant.html) |
+| PDF 轉圖片 | [https://kuan31045.github.io/kappstudio-privacy/pdftoimage/](https://kuan31045.github.io/kappstudio-privacy/pdftoimage/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/pdftoimage/zh-Hant.html) |
+| 圖片格式轉換 | [https://kuan31045.github.io/kappstudio-privacy/imageconverter/](https://kuan31045.github.io/kappstudio-privacy/imageconverter/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/imageconverter/zh-Hant.html) |
 
 ## 維護和預覽
 

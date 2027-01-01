@@ -17,6 +17,9 @@ POLICY_DATES = {
     'pdfcompressor': '2027-01-01',
     'imageresizer': '2027-01-01',
     'unitconverter': '2027-01-01',
+    'imageconverter': '2027-01-01',
+    'pdftoimage': '2027-01-01',
+    'photoprivacy': '2027-01-01',
 }
 APPS = {
     'quickqr': ('輸入內容與分享圖片', 'Text and shared QR images'),
@@ -29,6 +32,9 @@ APPS = {
     'pdfcompressor': ('文件選取、影像化與匯出', 'PDF selection, page rendering and export'),
     'imageresizer': ('選取圖片與調整尺寸', 'Image selection and resizing'),
     'unitconverter': ('離線計算與數字輸入', 'Offline calculations and number entry'),
+    'imageconverter': ('選取圖片與格式轉換', 'Image selection and conversion'),
+    'pdftoimage': ('選取 PDF 與匯出頁面', 'PDF selection and page export'),
+    'photoprivacy': ('位置資訊與圖片中繼資料', 'Location and image metadata'),
 }
 # 只列出已核對公開商店頁、開發者及套件名稱的下載連結。
 PLAY_URLS = {
