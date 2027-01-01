@@ -1,7 +1,7 @@
 """核對兩個語言版本、靜態資源、信箱與每一頁的連結。"""
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-from build import APPS, DOCS, FILES, HOST_POLICY, MAIL, PLATFORMS, PLAY_URLS, home_page, load, policy_page
+from build import APPS, DOCS, FILES, HOST_POLICY, MAIL, PLATFORMS, PLAY_URLS, REBUILT_IDS, REBUILT_VERSIONS, home_page, load, policy_page
 
 
 class Page(HTMLParser):
@@ -53,8 +53,11 @@ def check(path, expected):
 
 if __name__ == '__main__':
     assert set(FILES) == {'zh-Hant', 'en'}
+    assert REBUILT_IDS.keys() == REBUILT_VERSIONS.keys()
+    assert REBUILT_IDS.keys() <= PLAY_URLS.keys()
     for slug, link in PLAY_URLS.items():
-        assert slug in APPS and link == f'https://play.google.com/store/apps/details?id=com.kappstudio.{slug}', slug
+        android = REBUILT_IDS[slug][0] if slug in REBUILT_IDS else f'com.kappstudio.{slug}'
+        assert slug in APPS and link == f'https://play.google.com/store/apps/details?id={android}', slug
     for lang, name in FILES.items():
         home = check(DOCS / name, home_page(lang))
         assert PLATFORMS[lang] in (DOCS / name).read_text(encoding='utf-8')
@@ -65,12 +68,21 @@ if __name__ == '__main__':
             assert all(page.links.count(filename) >= (1 if filename == name else 2)
                        for filename in FILES.values())
             html = (DOCS / slug / name).read_text(encoding='utf-8')
-            assert 'com.kappstudio.' + slug in html and PLATFORMS[lang] in html
+            assert PLATFORMS[lang] in html
+            assert f'assets/{slug}.png' in home.links and f'../assets/{slug}.png' in page.links
+            if slug in REBUILT_IDS:
+                android, ios = REBUILT_IDS[slug]
+                assert f'Android · {android}<br>iOS · {ios}</p>' in html, (slug, lang)
+            else:
+                assert 'com.kappstudio.' + slug in html
             assert HOST_POLICY in page.links and f'lang="{lang}"' in html
             # 逐款核對正文，不以頁首的共用平台名稱代替資料處理說明。
             _, summary, sections = load(slug, lang)
             content = ' '.join([summary, *(p for _, paras in sections[:-2] for p in paras)])
             assert 'Android' in content and 'iOS' in content, (slug, lang)
+            if slug in REBUILT_IDS:
+                assert REBUILT_VERSIONS[slug] in summary and 'Flutter' in html, (slug, lang)
+                assert sections[-3][0] in ('顯示偏好與系統備份', 'Appearance and system backups')
             if slug == 'trainschedule':
                 assert 'TDX' in content and '1.0.9' in content and slug in PLAY_URLS
                 assert 'Cloudflare Workers' in content and 'https://www.cloudflare.com/privacypolicy/' in page.links

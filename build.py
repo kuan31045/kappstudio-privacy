@@ -6,6 +6,19 @@ import re
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
 MAIL = 'kuanappstudio@gmail.com'
+REBUILT_VERSIONS = {
+    'rgbtool': '2.0.0',
+    'weightedaveragegrades': '3.0.0',
+    'permutationcombination': '4.0.0',
+    'dice': '2.0.0',
+}
+# 依序為 Android 套件名稱及 iOS 識別碼，保留既有 Google Play 套件名稱。
+REBUILT_IDS = {
+    'rgbtool': ('kevin.kuan.rgbmaker', 'kevin.kuan.rgbmaker'),
+    'weightedaveragegrades': ('appinventor.ai_1032041.grades', 'com.kappstudio.weightedaveragegrades'),
+    'permutationcombination': ('appinventor.ai_1032041.math', 'com.kappstudio.permutationcombination'),
+    'dice': ('com.kappstudio.dice', 'com.kappstudio.dice'),
+}
 POLICY_DATES = {
     'quickqr': '2026-12-30',
     'tempointerval': '2026-12-30',
@@ -20,6 +33,10 @@ POLICY_DATES = {
     'imageconverter': '2027-01-01',
     'photoprivacy': '2027-01-01',
     'trainschedule': '2027-01-01',
+    'rgbtool': '2027-01-01',
+    'weightedaveragegrades': '2027-01-01',
+    'permutationcombination': '2027-01-01',
+    'dice': '2027-01-01',
 }
 APPS = {
     'quickqr': ('輸入內容與分享圖片', 'Text and shared QR images'),
@@ -35,6 +52,10 @@ APPS = {
     'imageconverter': ('選取圖片與格式轉換', 'Image selection and conversion'),
     'photoprivacy': ('位置資訊與圖片中繼資料', 'Location and image metadata'),
     'trainschedule': ('班次查詢、營運公告與最愛路線', 'Timetables, service alerts and favorite routes'),
+    'rgbtool': ('圖片取色與色碼複製', 'Image sampling and color codes'),
+    'weightedaveragegrades': ('成績單、學分與本機儲存', 'Grade sheets, credits and local storage'),
+    'permutationcombination': ('離線運算與完整數字複製', 'Offline calculations and copying results'),
+    'dice': ('擲骰結果與本機音效', 'Dice rolls and sound effects'),
 }
 # 只列出已核對公開商店頁、開發者及套件名稱的下載連結。
 PLAY_URLS = {
@@ -49,6 +70,10 @@ PLAY_URLS = {
     'imageresizer': 'https://play.google.com/store/apps/details?id=com.kappstudio.imageresizer',
     'unitconverter': 'https://play.google.com/store/apps/details?id=com.kappstudio.unitconverter',
     'trainschedule': 'https://play.google.com/store/apps/details?id=com.kappstudio.trainschedule',
+    'rgbtool': 'https://play.google.com/store/apps/details?id=kevin.kuan.rgbmaker',
+    'weightedaveragegrades': 'https://play.google.com/store/apps/details?id=appinventor.ai_1032041.grades',
+    'permutationcombination': 'https://play.google.com/store/apps/details?id=appinventor.ai_1032041.math',
+    'dice': 'https://play.google.com/store/apps/details?id=com.kappstudio.dice',
 }
 FILES = {'zh-Hant': 'zh-Hant.html', 'en': 'index.html'}
 LANGS = {'zh-Hant': '繁體中文', 'en': 'English'}
@@ -74,6 +99,18 @@ def load(slug, lang):
             sections.append((item[3:], []))
         else:
             sections[-1][1].append(item)
+    if slug in REBUILT_IDS:
+        policy_name = f'{name} {REBUILT_VERSIONS[slug]}'
+        if lang == 'zh-Hant':
+            sections.append(('顯示偏好與系統備份', [
+                '首次使用時，畫面跟隨系統的深淺色設定。手動切換後，App 會在裝置上記住你的選擇，直到你再次變更或移除本機資料。',
+                'Android 版已停用系統自動雲端備份，部分裝置仍可能在換機時直接移轉 App 資料。若要移除全部本機資料，可在系統設定中清除這款 App 的儲存空間或解除安裝。',
+                'iOS 可能依你的設定備份和還原 App 資料。「刪除 App」會移除本機資料，「卸載 App」會保留資料。既有系統備份需另行管理。']))
+        else:
+            sections.append(('Appearance and system backups', [
+                'The app initially follows your device’s light or dark appearance. If you switch modes in the app, it stores your preference on the device until you change it again or remove the local data.',
+                'On Android, the app disables automatic cloud backup. Some devices may still transfer app data directly to another device. To remove all local data, clear the app’s storage in system settings or uninstall it.',
+                'On iOS, system backups may include and restore app data depending on your settings. Delete App removes local data. Offload App keeps it. Manage existing backups separately.']))
     if lang == 'zh-Hant':
         sections += [
             ('資料保護', [
@@ -158,6 +195,13 @@ def policy_page(slug, lang):
     back = '所有應用程式' if zh else 'All apps'
     index = '本頁內容' if zh else 'On this page'
     updated = '最後更新' if zh else 'Last updated'
+    identifier = f'{"應用程式識別碼" if zh else "App ID"} · com.kappstudio.{slug}'
+    platforms = PLATFORMS[lang]
+    if slug in REBUILT_IDS:
+        android, ios = REBUILT_IDS[slug]
+        v = REBUILT_VERSIONS[slug]
+        platforms += f' · {v}（Flutter 版）' if zh else f' · Version {v} (Flutter)'
+        identifier = f'Android · {android}<br>iOS · {ios}'
     download = ''
     if slug in PLAY_URLS:
         label = f'在 Google Play 下載「{name}」' if zh else f'Get {name} on Google Play'
@@ -175,12 +219,12 @@ def policy_page(slug, lang):
 <div class="heading">
 {icon(slug, '../')}
 <div><h1>{escape(name)}<span>{title}</span></h1>
-<p>{PLATFORMS[lang]} <span aria-hidden="true">·</span> {updated} <time datetime="{POLICY_DATES[slug]}">{POLICY_DATES[slug]}</time></p>{download}</div>
+<p>{platforms} <span aria-hidden="true">·</span> {updated} <time datetime="{POLICY_DATES[slug]}">{POLICY_DATES[slug]}</time></p>{download}</div>
 </div>
 <div class="layout">
 <nav class="contents" aria-label="{index}"><strong>{index}</strong><ol>{''.join(links)}</ol></nav>
 <article><p class="summary">{escape(summary)}</p>{''.join(parts)}
-<p class="identifier">{'應用程式識別碼' if zh else 'App ID'} · com.kappstudio.{slug}</p></article>
+<p class="identifier">{identifier}</p></article>
 </div>""")
 
 
