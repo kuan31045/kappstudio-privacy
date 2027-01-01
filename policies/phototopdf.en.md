@@ -35,3 +35,11 @@ The app stores copies of selected images, scanned pages and generated PDFs in it
 Save any PDFs you want to keep first. On Android, you can clear the cache for Image to PDF in Settings. Clearing app storage or uninstalling the app also removes local app data. On iPhone or iPad, choose Delete App to remove the app and its local data. Offload App keeps documents and data.
 
 Manage any copies you saved, synced, backed up or shared separately in their respective locations or receiving services.
+
+## More Apps (Android only)
+
+In Android releases of Image to PDF that support this feature, choosing More Apps from the ⋯ menu on the home screen shows the icons, names and descriptions of PDF Compressor, Image Resizer and Image Compressor. This information comes with the app. Image to PDF does not request a list of installed apps. This feature is unavailable on iOS.
+
+Image to PDF passes the selected app’s ID to Android only when you tap an entry. Android uses the ID to open the official app. If it is not installed, Android opens its Google Play listing. If the Google Play Store app is unavailable, an external browser can open the same listing. The link contains the selected app’s ID.
+
+This feature does not send your images, scanned pages, PDFs, file names or settings. It does not track your selection, use an advertising SDK or request additional permissions.

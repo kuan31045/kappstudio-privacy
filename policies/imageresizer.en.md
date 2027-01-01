@@ -27,3 +27,11 @@ Android keeps working copies and results in the app’s private cache. After the
 On iOS, the app stores both working copies and results in its private temporary directory and clears them on the next launch after the process ends. Delete App removes the app and its local data. Offload App keeps documents and data.
 
 The system excludes these temporary files from automatic backups and may clear them at any time. Photos, cloud storage and other recipients may sync or back up saved or shared images under their own settings. Uninstalling Image Resizer does not remove those copies. Manage them separately in each location.
+
+## More Apps (Android only)
+
+In Android releases of Image Resizer that support this feature, choosing More Apps from the ⋯ menu on the home screen shows the icons, names and descriptions of Image Compressor, Image to PDF and PDF Compressor. This information comes with the app. Image Resizer does not request a list of installed apps. This feature is unavailable on iOS.
+
+Image Resizer passes the selected app’s ID to Android only when you tap an entry. Android uses the ID to open the official app. If it is not installed, Android opens its Google Play listing. If the Google Play Store app is unavailable, an external browser can open the same listing. The link contains the selected app’s ID.
+
+This feature does not send your images, file names or resize settings. It does not track your selection, use an advertising SDK or request additional permissions.
