@@ -9,7 +9,7 @@ MAIL = 'kuanappstudio@gmail.com'
 POLICY_DATES = {
     'quickqr': '2026-12-30',
     'tempointerval': '2026-12-30',
-    'tallylist': '2026-12-30',
+    'tallylist': '2027-01-01',
     'pocketlevel': '2026-12-30',
     'phototopdf': '2026-12-30',
     'tickfinch': '2026-12-31',
