@@ -1,6 +1,6 @@
 # Chinese Character Counter
 
-This page covers Chinese Character Counter 2.0.1. Earlier versions may handle data differently. The app counts characters on your device and does not send your text or counts to Kapp Studio or third-party analytics services.
+This page covers Chinese Character Counter 2.0.2. Earlier versions may handle data differently. The app counts characters on your device and does not send your text or counts to Kapp Studio or third-party analytics services.
 
 ## Text and counts
 

@@ -10,7 +10,7 @@ REBUILT_VERSIONS = {
     'rgbtool': '2.0.0',
     'weightedaveragegrades': '3.0.0',
     'permutationcombination': '4.0.0',
-    'wordcount': '2.0.1',
+    'wordcount': '2.0.2',
     'dice': '2.0.0',
 }
 # 依序為 Android 套件名稱及 iOS 識別碼，保留既有 Google Play 套件名稱。
