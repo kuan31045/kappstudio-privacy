@@ -6,11 +6,11 @@ Tally List saves the names, values and order of your counters on your device so 
 
 The app updates each counter as you use it and calculates the total from the current values. It keeps no separate log of taps, timestamps or past changes. It does not send counter data, sheet titles or totals to the developer or advertisers.
 
-## Saving and switching sheets
+## Automatic saving and upgrades
 
-Versions that support multiple sheets keep your existing counters when you upgrade. The app stores sheet titles on your device and remembers which sheet you last used. You can save up to 50 sheets. Sheets with the same title stay separate. The app automatically updates a saved sheet as you edit it.
+In version 1.2.1 and later, you start with one sheet and can keep up to 100 sheets. Each new sheet starts with one counter at zero. The app adds the sheet to the list and opens it automatically. It saves each edit to your device, including changes to sheet titles and counters, and remembers which sheet you last used. Sheets with the same title stay separate.
 
-You can reopen the app and continue counting even if you haven’t saved the current sheet. Switching to another sheet replaces the current view without keeping a separate draft of unsaved counts. If you start a new sheet while the current one is unsaved, you can save the current sheet first, discard it or cancel.
+When you upgrade, the app keeps your existing sheets and all your counters. If you used a single list of counters or left a sheet open without adding it to the list, the app adds it as the current sheet. If you had removed all its counters, the app creates two counters at zero, just as earlier versions did when reopened. Empty sheets already in the list stay empty.
 
 ## Storage and backup
 
@@ -18,8 +18,8 @@ The app keeps counters and sheets in private storage on your device with no fixe
 
 ## Editing and deletion
 
-Editing a name or value replaces the old one. Resetting a count to zero keeps its name. Tapping the × for a counter removes the entire entry. A saved sheet stays empty if you remove every counter. If you empty an unsaved sheet or a list in an older version, the app creates two default counters at zero the next time it opens.
+Editing a name or value replaces the old one. Resetting a count to zero keeps its name. Tapping the × for a counter removes the entire entry. Removing every counter from a sheet leaves the empty sheet in the list.
 
-The app asks for confirmation before deleting an entire sheet. If you delete the sheet you’re using, the app opens a new unsaved sheet with two counters at zero. Other saved sheets stay intact.
+The app asks for confirmation before deleting an entire sheet. In version 1.2.1 and later, deleting the current sheet opens the next one, or the previous one if there is no next sheet. If you delete the only remaining sheet, the app creates a new “Tally sheet 1” with one counter at zero. Deleting a sheet leaves other sheets unchanged.
 
 To remove all local records on Android, clear Tally List’s storage in Settings or uninstall the app. On iOS, choose Delete App. Offloading the app keeps its data. Manage system backups separately, as restoring one may bring back earlier records.
