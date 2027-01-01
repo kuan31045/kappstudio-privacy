@@ -1,6 +1,6 @@
 # Chinese Character Counter
 
-This page covers Chinese Character Counter 2.0.3. Earlier versions may handle data differently. The app counts characters on your device and does not send your text or counts to Kapp Studio or third-party analytics services.
+This page covers Chinese Character Counter 2.0.4. Earlier versions may handle data differently. The app counts characters on your device and does not send your text or counts to Kapp Studio or third-party analytics services.
 
 ## Text and counts
 
@@ -8,7 +8,7 @@ Type or paste Chinese text to see character counts without and with punctuation.
 
 ## Automatic saving and clearing
 
-On Android and iOS the app automatically saves the latest text in its private storage and restores it when you reopen the app. It keeps one draft, without a history of previous documents. Counts are recalculated. Tapping the circled X at the top right clears the editor and the saved draft in this version, and resets both counts to zero.
+On Android and iOS the app automatically saves the latest text in its private storage and restores it when you reopen the app. It keeps one draft, without a history of previous documents. Counts are recalculated. Tapping the circled X at the top right asks you to confirm. Confirming clears the editor and the saved draft in this version and resets both counts to zero. Canceling or dismissing the dialog keeps your text.
 
 ## Updating from an earlier Android version
 
