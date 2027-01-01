@@ -1,6 +1,6 @@
 # Chinese Character Counter
 
-This page covers Chinese Character Counter 2.0.2. Earlier versions may handle data differently. The app counts characters on your device and does not send your text or counts to Kapp Studio or third-party analytics services.
+This page covers Chinese Character Counter 2.0.3. Earlier versions may handle data differently. The app counts characters on your device and does not send your text or counts to Kapp Studio or third-party analytics services.
 
 ## Text and counts
 
@@ -8,7 +8,7 @@ Type or paste Chinese text to see character counts without and with punctuation.
 
 ## Automatic saving and clearing
 
-On Android and iOS the app automatically saves the latest text in its private storage and restores it when you reopen the app. It keeps one draft, without a history of previous documents. Counts are recalculated. Clear empties the editor and the saved draft in this version, and resets both counts to zero.
+On Android and iOS the app automatically saves the latest text in its private storage and restores it when you reopen the app. It keeps one draft, without a history of previous documents. Counts are recalculated. Tapping the circled X at the top right clears the editor and the saved draft in this version, and resets both counts to zero.
 
 ## Updating from an earlier Android version
 
@@ -16,6 +16,6 @@ If this version has no saved draft yet, the app can import the text last saved b
 
 ## Clipboard and keyboard
 
-When you paste, the system supplies the text you choose to the editor. Copy places the full original text on the system clipboard, including spaces and line breaks excluded from the counts. Clearing the editor or removing the app does not clear the clipboard.
+When you paste, the system supplies the text you choose to the editor. Tapping the copy icon at the top right places the full original text on the system clipboard, including spaces and line breaks excluded from the counts. Clearing the editor or removing the app does not clear the clipboard.
 
 Your keyboard, clipboard history and cross-device syncing follow your system or service settings. You can review those settings before entering sensitive text.
