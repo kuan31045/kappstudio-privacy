@@ -12,7 +12,11 @@ The app renders each page as an image in a new PDF. The result loses searchable 
 
 ## Saving and sharing
 
-The app exports only successfully compressed PDFs. Output names may include the original file name. On Android, you choose a folder using the system picker. The app reads file names and document identifiers in that folder to avoid overwriting existing files. It does not request ongoing access to the folder. On iOS, you choose where to save a copy through the system export interface.
+The app exports only successfully compressed PDFs. Output names may include the original file name.
+
+Starting with app version 1.0.1 on Android 10 or later, tapping Save creates copies in the PDF Compressor folder in Downloads (Download/PDF Compressor/). The app does not request access to your entire Downloads folder. You can view or delete these copies in your file manager.
+
+On Android 9 or earlier, or with Android app version 1.0.0, you choose a folder using the system picker. The app reads file names and document identifiers in that folder to avoid overwriting existing files. It does not request ongoing access to the folder. On iOS, you choose where to save a copy through the system export interface.
 
 When you share, Android gives the selected app temporary read access to the output. On iOS, the system share sheet gives the files to the app or service you select. If you choose a cloud destination or sharing service, that provider may transmit or store the files.
 
