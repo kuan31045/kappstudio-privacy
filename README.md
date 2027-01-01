@@ -25,7 +25,7 @@
 | 中文字數計算 | [https://kuan31045.github.io/kappstudio-privacy/wordcount/](https://kuan31045.github.io/kappstudio-privacy/wordcount/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/wordcount/zh-Hant.html) |
 | 骰子 | [https://kuan31045.github.io/kappstudio-privacy/dice/](https://kuan31045.github.io/kappstudio-privacy/dice/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/dice/zh-Hant.html) |
 
-RGB 工具、加權平均成績、排列組合計算機、中文字數計算與骰子的政策分別描述 Flutter 版 2.0.1、3.0.1、4.0.1、2.0.3 與 2.0.1。Google Play 下載連結沿用原有商店項目，商店目前提供的版本可能不同。核對識別碼時請以各平台專案為準，依序在 `build.py` 的 `REBUILT_IDS` 維護 Android 套件名稱和 iOS 識別碼。
+RGB 工具、加權平均成績、排列組合計算機、中文字數計算與骰子的政策分別描述 Flutter 版 2.0.2、3.0.1、4.0.1、2.0.3 與 2.0.1。Google Play 下載連結沿用原有商店項目，商店目前提供的版本可能不同。核對識別碼時請以各平台專案為準，依序在 `build.py` 的 `REBUILT_IDS` 維護 Android 套件名稱和 iOS 識別碼。
 
 骰子 2.0.1（4）固定使用淺色，不讀寫主題偏好。雙語政策說明內附的 Lottie 動畫與 audioplayers 本機音效，另保留雙平台系統備份與移除資料的說明。網站圖示與骰子專案的 `store/icon.png` 同步。
 
