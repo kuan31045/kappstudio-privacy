@@ -8,9 +8,17 @@ When the app starts, it requests station and line information from Taiwan’s Mi
 
 ## Timetables and transfers
 
-Depending on the request, the app sends station codes, travel dates or train numbers to TDX for schedules, fares, cancellations and live train information. If you enable “Accept Transfer”, the app also sends the Chinese names and codes of the departure and arrival stations and the travel date to the Taiwan Railway website for a full day of itineraries. When you open a transfer itinerary, the app checks each train’s status with TDX using the boarding date for that leg.
+Depending on the request, the app sends station codes, travel dates or train numbers for schedules, fares, cancellations and live train information. If you enable “Accept Transfer”, the app also sends the Chinese names and codes of the departure and arrival stations and the travel date directly to the Taiwan Railway website for a full day of itineraries. When you open a transfer itinerary, the app checks each train’s status using the boarding date for that leg.
 
-The app uses your selected time to scroll to nearby departures and filters results by train type on your device. It does not access your location, contacts or advertising ID. Requests use HTTPS. TDX and the Taiwan Railway website receive connection information such as your IP address and may retain request logs under their own policies. Kapp Studio does not store your search history on its servers.
+The app uses your selected time to scroll to nearby departures and filters results by train type on your device. It does not access your location, contacts or advertising ID.
+
+## How the relay and cache work
+
+Versions that use the relay send these TDX requests over HTTPS to a Kapp Studio service hosted on Cloudflare Workers. The service shares public transport data across identical requests and contacts TDX when it needs fresh data. Earlier test builds connect to TDX directly.
+
+Cloudflare storage may hold public station and line lists, which are replaced on refresh. The relay caches other results in memory only. It reuses station, line and fare data for up to 4 hours, general timetables for 1 hour, daily timetables for 60 seconds, and alerts and live updates for 15 seconds. Kapp Studio does not link queries to personal or device identifiers or build a personal search history.
+
+Depending on the connection, Cloudflare, TDX and the Taiwan Railway website may receive query parameters and connection information such as IP addresses. Each service handles and retains operational and security logs under its own policies. See the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 
 ## Data on your device
 

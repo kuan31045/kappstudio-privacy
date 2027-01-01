@@ -39,7 +39,8 @@ def check(path, expected):
     for item in page.links:
         url = urlsplit(item)
         if url.scheme == 'https':
-            assert item in (HOST_POLICY, play_url) or url.hostname in ('developers.google.com', 'policies.google.com')
+            relay_policy = path.parent.name == 'trainschedule' and item == 'https://www.cloudflare.com/privacypolicy/'
+            assert relay_policy or item in (HOST_POLICY, play_url) or url.hostname in ('developers.google.com', 'policies.google.com')
         elif url.scheme == 'mailto':
             assert url.path == MAIL
         elif url.fragment:
@@ -72,6 +73,7 @@ if __name__ == '__main__':
             assert 'Android' in content and 'iOS' in content, (slug, lang)
             if slug == 'trainschedule':
                 assert 'TDX' in content and '1.0.9' in content and slug in PLAY_URLS
+                assert 'Cloudflare Workers' in content and 'https://www.cloudflare.com/privacypolicy/' in page.links
             if slug == 'phototopdf':
                 assert 'VisionKit' in content and 'ML Kit' in content
         print(f'{lang} 首頁、{len(APPS)} 款政策、站內連結、語言互連及聯絡信箱核對通過')
