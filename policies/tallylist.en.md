@@ -18,11 +18,11 @@ The app keeps counters and sheets in private storage on your device with no fixe
 
 ## Editing and deletion
 
-Editing a name or value replaces the old one. To set a count to zero and keep its name, tap the number and enter 0.
+Editing a name or value replaces the old one. To set a count to zero and keep its name, tap the number and enter 0. In version 1.2.5 and later, you can also tap the reset arrow on a counter and confirm to set just that count to zero.
 
-In version 1.2.3 and later, swipe a counter to the left by more than half its width and release to delete its name and value. If you release at or before the halfway point, the counter stays in the list.
+In version 1.2.5 and later, a short swipe left reveals a trash icon. Tap it to delete the counter’s name and value, or swipe right to hide it. If you swipe left by half the card’s width or more, releasing the card deletes the counter immediately.
 
-In version 1.2.2, swipe right on the counter and tap the trash icon to delete it. In older versions, tap the × on the counter. Removing every counter from a sheet leaves the empty sheet in the list.
+In versions 1.2.3 and 1.2.4, a left swipe deletes the counter only if you release it past the halfway point. In version 1.2.2, swipe right and tap the trash icon to delete the counter. In older versions, tap the × on the counter. Removing every counter from a sheet leaves the empty sheet in the list.
 
 The app asks for confirmation before deleting an entire sheet. In version 1.2.1 and later, deleting the current sheet opens the next one, or the previous one if there is no next sheet. If you delete the only remaining sheet, the app creates a new “Tally sheet 1” with one counter at zero. Deleting a sheet leaves other sheets unchanged.
 
