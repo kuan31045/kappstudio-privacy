@@ -10,6 +10,7 @@ REBUILT_VERSIONS = {
     'rgbtool': '2.0.0',
     'weightedaveragegrades': '3.0.0',
     'permutationcombination': '4.0.0',
+    'wordcount': '2.0.0',
     'dice': '2.0.0',
 }
 # 依序為 Android 套件名稱及 iOS 識別碼，保留既有 Google Play 套件名稱。
@@ -17,6 +18,7 @@ REBUILT_IDS = {
     'rgbtool': ('kevin.kuan.rgbmaker', 'kevin.kuan.rgbmaker'),
     'weightedaveragegrades': ('appinventor.ai_1032041.grades', 'com.kappstudio.weightedaveragegrades'),
     'permutationcombination': ('appinventor.ai_1032041.math', 'com.kappstudio.permutationcombination'),
+    'wordcount': ('akuang4ni.wordcount', 'akuang4ni.wordcount'),
     'dice': ('com.kappstudio.dice', 'com.kappstudio.dice'),
 }
 POLICY_DATES = {
@@ -36,6 +38,7 @@ POLICY_DATES = {
     'rgbtool': '2027-01-01',
     'weightedaveragegrades': '2027-01-01',
     'permutationcombination': '2027-01-01',
+    'wordcount': '2027-01-01',
     'dice': '2027-01-01',
 }
 APPS = {
@@ -55,6 +58,7 @@ APPS = {
     'rgbtool': ('圖片取色與色碼複製', 'Image sampling and color codes'),
     'weightedaveragegrades': ('成績單、學分與本機儲存', 'Grade sheets, credits and local storage'),
     'permutationcombination': ('離線運算與完整數字複製', 'Offline calculations and copying results'),
+    'wordcount': ('中文字數、剪貼簿與本機儲存', 'Chinese character counts, clipboard and local storage'),
     'dice': ('擲骰結果與本機音效', 'Dice rolls and sound effects'),
 }
 # 只列出已核對公開商店頁、開發者及套件名稱的下載連結。
@@ -73,6 +77,7 @@ PLAY_URLS = {
     'rgbtool': 'https://play.google.com/store/apps/details?id=kevin.kuan.rgbmaker',
     'weightedaveragegrades': 'https://play.google.com/store/apps/details?id=appinventor.ai_1032041.grades',
     'permutationcombination': 'https://play.google.com/store/apps/details?id=appinventor.ai_1032041.math',
+    'wordcount': 'https://play.google.com/store/apps/details?id=akuang4ni.wordcount',
     'dice': 'https://play.google.com/store/apps/details?id=com.kappstudio.dice',
 }
 FILES = {'zh-Hant': 'zh-Hant.html', 'en': 'index.html'}

@@ -22,9 +22,10 @@
 | RGB 工具 | [https://kuan31045.github.io/kappstudio-privacy/rgbtool/](https://kuan31045.github.io/kappstudio-privacy/rgbtool/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/rgbtool/zh-Hant.html) |
 | 加權平均成績 | [https://kuan31045.github.io/kappstudio-privacy/weightedaveragegrades/](https://kuan31045.github.io/kappstudio-privacy/weightedaveragegrades/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/weightedaveragegrades/zh-Hant.html) |
 | 排列組合計算機 | [https://kuan31045.github.io/kappstudio-privacy/permutationcombination/](https://kuan31045.github.io/kappstudio-privacy/permutationcombination/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/permutationcombination/zh-Hant.html) |
+| 中文字數計算 | [https://kuan31045.github.io/kappstudio-privacy/wordcount/](https://kuan31045.github.io/kappstudio-privacy/wordcount/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/wordcount/zh-Hant.html) |
 | 骰子 | [https://kuan31045.github.io/kappstudio-privacy/dice/](https://kuan31045.github.io/kappstudio-privacy/dice/) | [繁中](https://kuan31045.github.io/kappstudio-privacy/dice/zh-Hant.html) |
 
-RGB 工具、加權平均成績、排列組合計算機與骰子的政策分別描述 Flutter 版 2.0.0、3.0.0、4.0.0 與 2.0.0。Google Play 下載連結沿用原有商店項目，商店目前提供的版本可能不同。核對識別碼時請以各平台專案為準，依序在 `build.py` 的 `REBUILT_IDS` 維護 Android 套件名稱和 iOS 識別碼。
+RGB 工具、加權平均成績、排列組合計算機、中文字數計算與骰子的政策分別描述 Flutter 版 2.0.0、3.0.0、4.0.0、2.0.0 與 2.0.0。Google Play 下載連結沿用原有商店項目，商店目前提供的版本可能不同。核對識別碼時請以各平台專案為準，依序在 `build.py` 的 `REBUILT_IDS` 維護 Android 套件名稱和 iOS 識別碼。
 
 ## 維護和預覽
 
