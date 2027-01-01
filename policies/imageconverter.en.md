@@ -6,9 +6,11 @@ Image Converter processes images on your Android or iOS device. Kapp Studio does
 
 Use the system picker to choose up to 20 still images or cancel. The app only needs the images you select. It does not request access to your whole photo library. Your system or photo service may download files stored only in the cloud.
 
-The app temporarily copies the selected files and reads their pixels, dimensions, orientation and format to create JPG or PNG copies on your device. The working files may contain the original time, location or camera details. Removing an image from the list may leave a temporary copy on the device.
+The app temporarily copies the selected files and reads their pixels, dimensions, orientation and format to create JPG, PNG, WebP or HEIC copies on your device. The available output formats depend on your device’s encoding capabilities. The working files may contain the original time, location or camera details. Removing an image from the list may leave a temporary copy on the device.
 
-Your originals stay unchanged. JPG replaces transparent areas with white. PNG can preserve transparency. The app does not copy the original EXIF fields to the converted image. Faces, visible text and landmarks remain in the image.
+Your originals stay unchanged. JPG and HEIC replace transparent areas with white. PNG and WebP can preserve transparency. The app does not copy the original EXIF fields to the converted image. Faces, visible text and landmarks remain in the image.
+
+The app uses a generated test image to check HEIC encoding support without using your photos. Android uses AndroidX HeifWriter for HEIC output and deletes the test file from the app’s private cache after the check. iOS checks HEIC support in memory and uses libwebp to encode WebP. These operations run on your device and do not send images to the library providers.
 
 ## Saving and sharing
 
