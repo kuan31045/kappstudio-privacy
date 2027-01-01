@@ -1,6 +1,6 @@
 # Permutations & Combinations
 
-This page covers Permutations & Combinations 4.0.0. Earlier versions may handle data differently. The app calculates results on your device. It does not send inputs or answers to Kapp Studio or third-party analytics services.
+This page covers Permutations & Combinations 4.0.1. Earlier versions may handle data differently. The app calculates results on your device. It does not send inputs or answers to Kapp Studio or third-party analytics services.
 
 ## Numbers and results
 

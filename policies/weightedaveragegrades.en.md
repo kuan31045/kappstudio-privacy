@@ -1,6 +1,6 @@
 # Weighted Grades
 
-This page covers Weighted Grades 3.0.0. Earlier versions may handle data differently. The app calculates grades on your device and does not send your sheets to Kapp Studio, schools or third-party analytics services.
+This page covers Weighted Grades 3.0.1. Earlier versions may handle data differently. The app calculates grades on your device and does not send your sheets to Kapp Studio, schools or third-party analytics services.
 
 ## Grade sheets and calculations
 

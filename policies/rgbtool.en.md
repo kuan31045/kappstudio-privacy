@@ -1,6 +1,6 @@
 # RGB Tool
 
-This page covers RGB Tool 2.0.0. Earlier versions may handle data differently. The app mixes and samples colors on your device. It does not send images or color codes to Kapp Studio or third-party analytics services.
+This page covers RGB Tool 2.0.1. Earlier versions may handle data differently. The app mixes and samples colors on your device. It does not send images or color codes to Kapp Studio or third-party analytics services.
 
 ## Picking a color
 

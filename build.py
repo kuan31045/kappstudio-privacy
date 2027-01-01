@@ -7,9 +7,9 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
 MAIL = 'kuanappstudio@gmail.com'
 REBUILT_VERSIONS = {
-    'rgbtool': '2.0.0',
-    'weightedaveragegrades': '3.0.0',
-    'permutationcombination': '4.0.0',
+    'rgbtool': '2.0.1',
+    'weightedaveragegrades': '3.0.1',
+    'permutationcombination': '4.0.1',
     'wordcount': '2.0.3',
     'dice': '2.0.1',
 }
@@ -35,9 +35,9 @@ POLICY_DATES = {
     'imageconverter': '2027-01-01',
     'photoprivacy': '2027-01-01',
     'trainschedule': '2027-01-01',
-    'rgbtool': '2027-01-01',
-    'weightedaveragegrades': '2027-01-01',
-    'permutationcombination': '2027-01-01',
+    'rgbtool': '2027-01-02',
+    'weightedaveragegrades': '2027-01-02',
+    'permutationcombination': '2027-01-02',
     'wordcount': '2027-01-02',
     'dice': '2027-01-02',
 }
