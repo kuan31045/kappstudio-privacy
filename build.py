@@ -12,7 +12,7 @@ POLICY_DATES = {
     'tallylist': '2027-01-01',
     'pocketlevel': '2026-12-30',
     'phototopdf': '2026-12-30',
-    'tickfinch': '2026-12-31',
+    'tickfinch': '2027-01-01',
     'imagecompressor': '2026-12-31',
     'pdfcompressor': '2027-01-01',
     'imageresizer': '2027-01-01',

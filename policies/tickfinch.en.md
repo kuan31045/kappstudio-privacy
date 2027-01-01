@@ -12,6 +12,12 @@ Tickfinch follows your device’s appearance by default. If you turn Dark mode o
 
 Tickfinch keeps no practice history and does not send taps, settings, preset names or playback activity to Kapp Studio or other companies. It has no advertising or analytics SDKs. When you choose Privacy Policy, the app opens this page in your browser without including your settings or preset names in the link.
 
+## Android Quick Settings
+
+Starting in version 1.5.0, you can add Tickfinch to Android Quick Settings. Tapping the tile opens the app without starting the metronome. You can remove it in the system Quick Settings panel.
+
+On Android 13 and later, Tickfinch requests a tile only when you select “Add to Quick Settings” in the app menu. To show the tile status, Tickfinch remembers whether Android reported that the tile was added or removed. It stores this setting privately on your device with no fixed expiry date. It does not send the status to Kapp Studio and excludes it from Android cloud backups and device transfers. Clearing the app’s storage or uninstalling it deletes this local setting.
+
 ## Background playback
 
 Starting with version 1.1.5, Tickfinch can play alongside music from other apps. The operating system mixes the audio. Tickfinch does not read the music or your listening history. On Android, when you start the beat and while it plays, Tickfinch checks the system audio mode to stop the beat if it detects ringing or a call. It does not request phone permissions, access phone numbers or call logs, or store or send the audio mode.
