@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
 MAIL = 'kuanappstudio@gmail.com'
 REBUILT_VERSIONS = {
-    'rgbtool': '2.0.3',
+    'rgbtool': '2.1.0',
     'weightedaveragegrades': '3.0.1',
     'permutationcombination': '4.1.0',
     'wordcount': '2.0.4',
@@ -55,7 +55,7 @@ APPS = {
     'imageconverter': ('選取圖片與格式轉換', 'Image selection and conversion'),
     'photoprivacy': ('位置資訊與圖片中繼資料', 'Location and image metadata'),
     'trainschedule': ('班次查詢、營運公告與最愛路線', 'Timetables, service alerts and favorite routes'),
-    'rgbtool': ('圖片取色與色碼複製', 'Image sampling and color codes'),
+    'rgbtool': ('圖片取色、收藏與色碼複製', 'Picking, saving and copying colors'),
     'weightedaveragegrades': ('成績單、學分與本機儲存', 'Grade sheets, credits and local storage'),
     'permutationcombination': ('離線運算與完整數字複製', 'Offline calculations and copying results'),
     'wordcount': ('中文字數、剪貼簿與本機儲存', 'Chinese character counts, clipboard and local storage'),
