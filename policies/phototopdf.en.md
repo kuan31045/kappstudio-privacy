@@ -36,10 +36,14 @@ Save any PDFs you want to keep first. On Android, you can clear the cache for Im
 
 Manage any copies you saved, synced, backed up or shared separately in their respective locations or receiving services.
 
-## More Apps (Android only)
+## Built-in list before version 1.4.0 (Android)
 
-In Android releases of Image to PDF that support this feature, choosing More Apps from the ⋯ menu on the home screen shows the icons, names and descriptions of PDF Compressor, Image Resizer and Image Compressor. This information comes with the app. Image to PDF does not request a list of installed apps. This feature is unavailable on iOS.
+In earlier Android releases of Image to PDF with a built-in list, choosing More Apps from the ⋯ menu on the home screen shows the icons, names and descriptions of PDF Compressor, Image Resizer and Image Compressor. This information comes with the app. Image to PDF does not request a list of installed apps. The corresponding iOS versions did not include this list.
 
 Image to PDF passes the selected app’s ID to Android only when you tap an entry. Android uses the ID to open the official app. If it is not installed, Android opens its Google Play listing. If the Google Play Store app is unavailable, an external browser can open the same listing. The link contains the selected app’s ID.
 
 This feature does not send your images, scanned pages, PDFs, file names or settings. It does not track your selection, use an advertising SDK or request additional permissions.
+
+## More Apps (from version 1.4.0)
+
+The app checks for updates to Kapp Studio’s public app list only when you open the ⋯ menu on the home screen. This feature does not send your images, scanned pages, file names or PDFs.

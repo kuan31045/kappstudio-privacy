@@ -27,9 +27,23 @@
 
 RGB 工具政策涵蓋 2.0.3 與 2.1.0。2.1.0 新增本機收藏，僅保存名稱和含透明度的八位 ARGB 色碼。兩版均不自動記錄取色歷史。
 
-加權平均成績、排列組合計算機、中文字數計算與骰子的政策分別描述 Flutter 版 3.0.1、4.1.0、2.0.4 與 2.0.1。Google Play 下載連結沿用原有商店項目，商店目前提供的版本可能不同。核對識別碼時請以各平台專案為準，依序在 `build.py` 的 `REBUILT_IDS` 維護 Android 套件名稱和 iOS 識別碼。
+加權平均成績和排列組合計算機保留 Flutter 版 3.0.1 與 4.1.0 的說明，並涵蓋下表版本。中文字數計算與骰子的政策分別描述 Flutter 版 2.0.4 與 2.0.1。Google Play 下載連結沿用原有商店項目，商店目前提供的版本可能不同。核對識別碼時請以各平台專案為準，依序在 `build.py` 的 `REBUILT_IDS` 維護 Android 套件名稱和 iOS 識別碼。
 
 骰子 2.0.1（4）固定使用淺色，不讀寫主題偏好。雙語政策說明內附的 Lottie 動畫與 audioplayers 本機音效，另保留雙平台系統備份與移除資料的說明。網站圖示與骰子專案的 `store/icon.png` 同步。
+
+## 「更多 App」政策範圍
+
+各版號取自對應 App 的 `pubspec.yaml`，群組以公開目錄的 `config.json` 為準。表中列出開始採用線上目錄的版本，並不代表商店已推出這些版本。
+
+| 群組 | App 與版本 |
+| --- | --- |
+| 檔案處理 | 圖片壓縮 1.3.0+13、圖片改尺寸 1.2.0+4、圖片格式轉換 1.2.0+3、圖片去除定位 1.1.0+3、圖片轉 PDF 1.4.0+10、PDF 壓縮 1.2.0+6 |
+| 計算 | 排列組合計算機 4.2.0+93、加權平均成績 3.1.0+53、單位換算器 1.1.0+2、點點計數 1.3.0+13 |
+| 音樂 | Tickfinch 1.6.0+27 |
+
+- 依各款選單與共用套件 `menu.dart`、`catalog.dart`，展開首頁「⋯」才更新目錄，開啟「更多 App」才讀圖。清單在裝置上排除自己、停用項目與尚未上架的 iOS 項目。沒有合適項目時不顯示入口，仍可能發出目錄請求。
+- 依 `repository.dart` 及 Android 外掛的資訊清單，App 透過 HTTPS 讀取 Cloudflare Pages 公開資料，Android 宣告 INTERNET。目錄和圖示放在系統可清除的快取內。連線資料的處理與保留依據 [Cloudflare 隱私權政策](https://www.cloudflare.com/privacypolicy/)第 2、3、11 節。四款原有 Android 內建清單的資料處理說明分開保留。
+- 依各款主題設定、Android 資訊清單及 Tickfinch 資料移轉規則，點點計數與圖片轉 PDF 採用系統預設備份，其餘九款停用 Android 自動雲端備份。iOS 備份視使用者設定而定。系統快取排除規則見 [Android Auto Backup](https://developer.android.com/identity/data/autobackup) 和 [Apple 檔案系統說明](https://developer.apple.com/documentation/foundation/using-the-file-system-effectively)。
 
 ## 維護和預覽
 

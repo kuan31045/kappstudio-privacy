@@ -1,6 +1,6 @@
 # Weighted Grades
 
-This page covers Weighted Grades 3.0.1. Earlier versions may handle data differently. The app calculates grades on your device and does not send your sheets to Kapp Studio, schools or third-party analytics services.
+This page covers Weighted Grades 3.0.1 and 3.1.0. Earlier versions may handle data differently. The app calculates grades on your device and does not send your sheets to Kapp Studio, schools or third-party analytics services.
 
 ## Grade sheets and calculations
 
@@ -19,3 +19,7 @@ If saved sheets are damaged and cannot be read, the app keeps the unreadable rec
 ## Editing and deleting records
 
 Editing fields or renaming a sheet updates the local record. Confirming Clear removes the current sheet’s subjects, credits and scores while keeping the sheet name. To remove an entire sheet, choose Delete from the sheet list and confirm. The app creates a blank sheet if you delete the last one. Existing system backups may retain earlier records.
+
+## More Apps (from version 3.1.0)
+
+The app checks for updates to Kapp Studio’s public app list only when you open the ⋯ menu on the home screen. This feature does not send your sheet names, subjects, credits or scores.

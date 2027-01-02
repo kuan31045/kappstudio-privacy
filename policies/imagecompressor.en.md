@@ -28,10 +28,14 @@ On iOS, the app stores copies of selected images and compressed JPGs in its priv
 
 The system excludes these temporary files from automatic backups and may clear them at any time. Save any results you want to keep. Photo libraries, cloud storage providers and apps you share with may sync, back up or keep copies under their own settings and policies. Deleting Image Compressor does not remove those copies. Manage them separately in the relevant locations or services.
 
-## More Apps (Android only)
+## Built-in list before version 1.3.0 (Android)
 
-In Android releases of Image Compressor that support this feature, choosing More Apps from the ⋯ menu on the home screen shows the icons, names and descriptions of Image Resizer, Image to PDF and PDF Compressor. This information comes with the app. Image Compressor does not request a list of installed apps. This feature is unavailable on iOS.
+In earlier Android releases of Image Compressor with a built-in list, choosing More Apps from the ⋯ menu on the home screen shows the icons, names and descriptions of Image Resizer, Image to PDF and PDF Compressor. This information comes with the app. Image Compressor does not request a list of installed apps. The corresponding iOS versions did not include this list.
 
 Image Compressor passes the selected app’s ID to Android only when you tap an entry. Android uses the ID to open the official app. If it is not installed, Android opens its Google Play listing. If the Google Play Store app is unavailable, an external browser can open the same listing. The link contains the selected app’s ID.
 
 This feature does not send your images, file names or compression settings. It does not track your selection, use an advertising SDK or request additional permissions.
+
+## More Apps (from version 1.3.0)
+
+The app checks for updates to Kapp Studio’s public app list only when you open the ⋯ menu on the home screen. This feature does not send your images, file names or compression settings.

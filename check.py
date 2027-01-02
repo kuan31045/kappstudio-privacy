@@ -1,7 +1,9 @@
 """核對兩個語言版本、靜態資源、信箱與每一頁的連結。"""
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-from build import APPS, DOCS, FILES, HOST_POLICY, MAIL, PLATFORMS, PLAY_URLS, REBUILT_IDS, REBUILT_VERSIONS, home_page, load, policy_page
+from build import (APPS, CATALOG_VERSIONS, CLOUDFLARE_POLICY, DOCS, FILES,
+                   HOST_POLICY, MAIL, PLATFORMS, PLAY_URLS, REBUILT_IDS,
+                   REBUILT_VERSIONS, home_page, load, policy_page)
 
 
 class Page(HTMLParser):
@@ -39,8 +41,9 @@ def check(path, expected):
     for item in page.links:
         url = urlsplit(item)
         if url.scheme == 'https':
-            relay_policy = path.parent.name == 'trainschedule' and item == 'https://www.cloudflare.com/privacypolicy/'
-            assert relay_policy or item in (HOST_POLICY, play_url) or url.hostname in ('developers.google.com', 'policies.google.com')
+            cloudflare = path.parent.name == 'trainschedule' or path.parent.name in CATALOG_VERSIONS
+            assert ((cloudflare and item == CLOUDFLARE_POLICY) or item in (HOST_POLICY, play_url)
+                    or url.hostname in ('developers.google.com', 'policies.google.com'))
         elif url.scheme == 'mailto':
             assert url.path == MAIL
         elif url.fragment:
@@ -53,6 +56,7 @@ def check(path, expected):
 
 if __name__ == '__main__':
     assert set(FILES) == {'zh-Hant', 'en'}
+    assert CATALOG_VERSIONS.keys() <= APPS.keys()
     assert REBUILT_IDS.keys() == REBUILT_VERSIONS.keys()
     assert REBUILT_IDS.keys() <= PLAY_URLS.keys()
     for slug, link in PLAY_URLS.items():
@@ -93,7 +97,21 @@ if __name__ == '__main__':
                     assert caption in ('顯示偏好與系統備份', 'Appearance and system backups')
             if slug == 'trainschedule':
                 assert 'TDX' in content and '1.0.9' in content and slug in PLAY_URLS
-                assert 'Cloudflare Workers' in content and 'https://www.cloudflare.com/privacypolicy/' in page.links
+                assert 'Cloudflare Workers' in content and CLOUDFLARE_POLICY in page.links
+            if slug in CATALOG_VERSIONS:
+                assert page.links.count(CLOUDFLARE_POLICY) == 1, (slug, lang)
+                terms = ['Cloudflare Pages', 'HTTPS', 'JSON', 'INTERNET', 'Google Play', 'App Store']
+                terms += (['已安裝的 App 清單', '快取', '裝置', '自動備份'] if lang == 'zh-Hant' else
+                          ['installed apps', 'cache', 'device', 'automatic backups'])
+                assert all(term in content for term in terms), (slug, lang)
+                assert any(CATALOG_VERSIONS[slug] in caption and 'App' in caption
+                           for caption, _ in sections), (slug, lang)
+                if slug in ('imagecompressor', 'imageresizer', 'phototopdf', 'pdfcompressor'):
+                    assert ('內建清單' if lang == 'zh-Hant' else 'Built-in list') in html, (slug, lang)
+                if slug not in REBUILT_IDS and slug != 'tickfinch':
+                    assert ('深色主題與備份' if lang == 'zh-Hant' else 'Dark theme and backups') in html
+                    disabled = '停用系統自動雲端備份' if lang == 'zh-Hant' else 'disables automatic cloud backups'
+                    assert (disabled in content) == (slug not in ('phototopdf', 'tallylist')), (slug, lang)
             if slug == 'phototopdf':
                 assert 'VisionKit' in content and 'ML Kit' in content
         print(f'{lang} 首頁、{len(APPS)} 款政策、站內連結、語言互連及聯絡信箱核對通過')

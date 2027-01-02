@@ -27,3 +27,7 @@ In version 1.2.5, a short left swipe reveals the trash icon, and releasing at 50
 The app asks for confirmation before deleting an entire sheet. In version 1.2.1 and later, deleting the current sheet opens the next one, or the previous one if there is no next sheet. If you delete the only remaining sheet, the app creates a new “Tally sheet 1” with one counter at zero. Deleting a sheet leaves other sheets unchanged.
 
 To remove all local records on Android, clear Tally List’s storage in Settings or uninstall the app. On iOS, choose Delete App. Offloading the app keeps its data. Manage system backups separately, as restoring one may bring back earlier records.
+
+## More Apps (from version 1.3.0)
+
+The app checks for updates to Kapp Studio’s public app list only when you open the ⋯ menu on the home screen. This feature does not send your sheet titles, counter names, counts or totals.

@@ -6,10 +6,24 @@ import re
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / 'docs'
 MAIL = 'kuanappstudio@gmail.com'
+CLOUDFLARE_POLICY = 'https://www.cloudflare.com/privacypolicy/'
+CATALOG_VERSIONS = {
+    'imagecompressor': '1.3.0',
+    'imageresizer': '1.2.0',
+    'imageconverter': '1.2.0',
+    'photoprivacy': '1.1.0',
+    'phototopdf': '1.4.0',
+    'pdfcompressor': '1.2.0',
+    'permutationcombination': '4.2.0',
+    'weightedaveragegrades': '3.1.0',
+    'unitconverter': '1.1.0',
+    'tallylist': '1.3.0',
+    'tickfinch': '1.6.0',
+}
 REBUILT_VERSIONS = {
     'rgbtool': '2.1.0',
-    'weightedaveragegrades': '3.0.1',
-    'permutationcombination': '4.1.0',
+    'weightedaveragegrades': CATALOG_VERSIONS['weightedaveragegrades'],
+    'permutationcombination': CATALOG_VERSIONS['permutationcombination'],
     'wordcount': '2.0.4',
     'dice': '2.0.1',
 }
@@ -24,16 +38,16 @@ REBUILT_IDS = {
 POLICY_DATES = {
     'quickqr': '2026-12-30',
     'tempointerval': '2026-12-30',
-    'tallylist': '2027-01-01',
+    'tallylist': '2027-01-02',
     'pocketlevel': '2026-12-30',
-    'phototopdf': '2027-01-01',
-    'tickfinch': '2027-01-01',
-    'imagecompressor': '2027-01-01',
-    'pdfcompressor': '2027-01-01',
-    'imageresizer': '2027-01-01',
-    'unitconverter': '2027-01-01',
-    'imageconverter': '2027-01-01',
-    'photoprivacy': '2027-01-01',
+    'phototopdf': '2027-01-02',
+    'tickfinch': '2027-01-02',
+    'imagecompressor': '2027-01-02',
+    'pdfcompressor': '2027-01-02',
+    'imageresizer': '2027-01-02',
+    'unitconverter': '2027-01-02',
+    'imageconverter': '2027-01-02',
+    'photoprivacy': '2027-01-02',
     'trainschedule': '2027-01-01',
     'rgbtool': '2027-01-02',
     'weightedaveragegrades': '2027-01-02',
@@ -95,6 +109,41 @@ def inline(text):
     return re.sub(r'\[([^\]]+)\]\((https://[^\s)]+)\)', r'<a href="\2">\1</a>', escape(text))
 
 
+def catalog_details(slug, zh):
+    if zh:
+        label = 'More Apps' if slug == 'tickfinch' else '更多 App'
+        return [
+            f'即使選單裡沒有推薦項目，App 仍可能讀取清單。只有在你點選「{label}」後，App 才會讀取圖示，並下載快取中缺少或已更新的圖示。App 在裝置上依群組與平台篩選，排除自己和未上架的 iOS 項目。沒有合適項目時，選單會隱藏這個入口。',
+            f'App 透過 HTTPS 向 Cloudflare Pages 取得公開清單（JSON）與圖示。Android 版使用網路權限（INTERNET）。Cloudflare 會收到 IP 位址和請求的檔案路徑等連線資訊，用於提供及保護服務。資料處理和保留方式見 [Cloudflare 隱私權政策]({CLOUDFLARE_POLICY})。此功能不會查詢已安裝的 App 清單，也沒有整合行為分析或追蹤工具。',
+            'App 會將有效清單和圖示存在裝置的私人快取，供下次載入時使用。更新失敗時可沿用上次的有效清單。沒有有效清單時，入口會隱藏。快取沒有固定保存期限，不納入系統自動備份，系統可隨時清除。你可以在 Android 清除 App 快取，或在 iOS 選擇「刪除 App」移除本機快取。',
+            '只有在你點選推薦項目後，App 才會請系統開啟該項目。Android 會用套件名稱嘗試開啟對應 App，找不到時改開 Google Play 商店頁或交由瀏覽器開啟。iOS 可透過支援的通用連結開啟對應 App，否則開啟 App Store 商店頁。連結只指定目標 App，不附帶你的內容。商店、瀏覽器或開啟的 App 會依各自的政策處理後續操作。',
+        ]
+    return [
+        'The app may request the list even if the menu has no recommendations. Only after you tap More Apps does it load icons and download any missing or updated ones. It filters the list on your device by group and platform, excluding itself and unpublished iOS listings. The menu hides More Apps when there is nothing to show.',
+        f'The app uses HTTPS to fetch the public list (JSON) and icons from Cloudflare Pages. Android uses the INTERNET permission. Cloudflare receives connection details such as your IP address and requested file path to deliver and protect the service. See the [Cloudflare Privacy Policy]({CLOUDFLARE_POLICY}) for processing and retention details. This feature does not request a list of installed apps or include usage analytics or tracking tools.',
+        'The app caches the list and icons in private storage on your device. If an update fails, it can use the last valid list. Without a valid list, the menu hides More Apps. The cache has no fixed expiry date. The system excludes it from automatic backups and may clear it at any time. You can clear the app cache on Android or choose Delete App on iOS to remove the local cache.',
+        'Only when you tap a listing does the app ask the system to open it. Android uses the package name to open the selected app. If it is missing, Android opens its Google Play page in the store or a browser. On iOS, the system can open the app with a supported universal link. Otherwise it opens the App Store page. The link identifies the selected app and includes none of your content. The store, browser or selected app handles subsequent activity under its own policy.',
+    ]
+
+
+def theme_details(slug, zh):
+    version = CATALOG_VERSIONS[slug]
+    system_backup = slug in ('phototopdf', 'tallylist')
+    if zh:
+        return '深色主題與備份', [
+            f'從 {version} 版起，App 預設跟隨系統外觀。手動切換深色主題後，App 會在裝置上保存你的選擇，直到你再次變更或移除本機資料。',
+            ('依你的設定，Android 可能備份、還原或移轉這項偏好。' if system_backup else
+             'Android 版已停用系統自動雲端備份，部分裝置仍可能在換機時移轉這項偏好。') +
+            '清除 App 儲存空間或解除安裝可移除本機設定。iOS 可能依你的設定備份及還原偏好。選擇「刪除 App」可移除本機設定，「卸載 App」會保留設定。已有的系統備份需另行管理。',
+        ]
+    return 'Dark theme and backups', [
+        f'From version {version}, the app initially follows the system appearance. If you switch the dark theme on or off, the app saves your choice on your device until you change it or remove local data.',
+        ('Android may back up, restore or transfer this preference depending on your settings. ' if system_backup else
+         'The app disables automatic cloud backups on Android. Some devices may still transfer this preference to a new device. ') +
+        'Clear the app’s storage or uninstall it to remove the local setting. On iOS, system backups may include and restore this preference depending on your settings. Delete App removes the local setting. Offload App keeps it. Manage existing system backups separately.',
+    ]
+
+
 def load(slug, lang):
     parts = (ROOT / 'policies' / f'{slug}.{lang}.md').read_text(encoding='utf-8').strip().split('\n\n')
     assert parts[0].startswith('# ') and parts[2].startswith('## ')
@@ -106,8 +155,16 @@ def load(slug, lang):
             sections.append((item[3:], []))
         else:
             sections[-1][1].append(item)
+    if slug in CATALOG_VERSIONS:
+        # 只補充線上目錄的段落，舊版內建清單的處理方式不同。
+        caption, paragraphs = sections[-1]
+        assert CATALOG_VERSIONS[slug] in caption and ('更多 App' in caption or 'More Apps' in caption)
+        paragraphs.extend(catalog_details(slug, lang == 'zh-Hant'))
+        if slug not in REBUILT_IDS and slug != 'tickfinch':
+            sections.append(theme_details(slug, lang == 'zh-Hant'))
     if slug in REBUILT_IDS:
-        policy_name = f'{name} {REBUILT_VERSIONS[slug]}'
+        if slug not in CATALOG_VERSIONS:
+            policy_name = f'{name} {REBUILT_VERSIONS[slug]}'
         if lang == 'zh-Hant':
             caption = '系統備份' if slug == 'dice' else '顯示偏好與系統備份'
             preference = '首次使用時，畫面跟隨系統的深淺色設定。手動切換後，App 會在裝置上記住你的選擇，直到你再次變更或移除本機資料。'

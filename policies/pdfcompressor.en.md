@@ -28,10 +28,14 @@ On iOS, working copies and results are in the app’s private temporary director
 
 The system excludes these temporary files from automatic backups and may clear them at any time. File services and recipients may sync, back up or retain saved or shared copies under their own settings. Uninstalling PDF Compressor does not remove those copies. Manage them separately in each location.
 
-## More Apps (Android only)
+## Built-in list before version 1.2.0 (Android)
 
-In Android releases of PDF Compressor that support this feature, choosing More Apps from the ⋯ menu on the home screen shows the icons, names and descriptions of Image to PDF, Image Resizer and Image Compressor. This information comes with the app. PDF Compressor does not request a list of installed apps. This feature is unavailable on iOS.
+In earlier Android releases of PDF Compressor with a built-in list, choosing More Apps from the ⋯ menu on the home screen shows the icons, names and descriptions of Image to PDF, Image Resizer and Image Compressor. This information comes with the app. PDF Compressor does not request a list of installed apps. The corresponding iOS versions did not include this list.
 
 PDF Compressor passes the selected app’s ID to Android only when you tap an entry. Android uses the ID to open the official app. If it is not installed, Android opens its Google Play listing. If the Google Play Store app is unavailable, an external browser can open the same listing. The link contains the selected app’s ID.
 
 This feature does not send your PDFs, file names or compression settings. It does not track your selection, use an advertising SDK or request additional permissions.
+
+## More Apps (from version 1.2.0)
+
+The app checks for updates to Kapp Studio’s public app list only when you open the ⋯ menu on the home screen. This feature does not send your PDFs, file names or compression settings.

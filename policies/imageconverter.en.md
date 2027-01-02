@@ -29,3 +29,7 @@ Android keeps working copies and results in the app’s private cache. After the
 On iOS, the app stores both working copies and results in its private temporary directory and clears them on the next launch after the process ends. Delete App removes the app and its local data. Offload App keeps documents and data.
 
 The system excludes these temporary files from automatic backups and may clear them at any time. Photos, cloud storage and other recipients may sync or back up saved or shared images under their own settings. Uninstalling Image Converter does not remove those copies. Manage them separately in each location.
+
+## More Apps (from version 1.2.0)
+
+The app checks for updates to Kapp Studio’s public app list only when you open the ⋯ menu on the home screen. This feature does not send your images, file names or format choices.

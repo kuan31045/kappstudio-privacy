@@ -37,3 +37,7 @@ Tickfinch saves your current settings, presets and preset names in the app’s p
 On Android, Tickfinch opts out of automatic cloud backup. Some devices may still transfer this data directly to a new device. To remove all local settings and presets, clear Tickfinch’s storage in Android Settings or uninstall the app. Clearing the cache alone keeps this data.
 
 On iOS, device backups may include your settings and presets. Choose Delete App to remove this data from your device. Offload App keeps it. Manage backups separately, as restoring one may bring back older settings and presets.
+
+## More Apps (from version 1.6.0)
+
+The app checks for updates to Kapp Studio’s public app list only when you open the ⋯ menu on the home screen. This feature does not send your tap times, metronome settings, preset names or playback status.
