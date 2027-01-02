@@ -18,13 +18,14 @@ CATALOG_VERSIONS = {
     'weightedaveragegrades': '3.1.0',
     'unitconverter': '1.1.0',
     'tallylist': '1.3.0',
+    'wordcount': '2.1.0',
     'tickfinch': '1.6.0',
 }
 REBUILT_VERSIONS = {
     'rgbtool': '2.1.0',
     'weightedaveragegrades': CATALOG_VERSIONS['weightedaveragegrades'],
     'permutationcombination': CATALOG_VERSIONS['permutationcombination'],
-    'wordcount': '2.0.4',
+    'wordcount': CATALOG_VERSIONS['wordcount'],
     'dice': '2.0.1',
 }
 # 依序為 Android 套件名稱及 iOS 識別碼，保留既有 Google Play 套件名稱。
